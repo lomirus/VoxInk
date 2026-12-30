@@ -11,12 +11,15 @@ Local push-to-talk dictation for Windows 11 24H2 or later (x64), powered by Qwen
 - A GPU with CUDA or Vulkan support and a compatible driver. VoxInk has no automatic CPU fallback.
 - A mono or stereo microphone set as the Windows default. Each recording is limited to 60 seconds.
 
-Run `dist\VoxInk.exe` with the rest of the `dist` folder intact.
+Choose one download from GitHub Releases:
+
+- **Setup** (`VoxInk-vX.Y.Z-Setup-x64.exe`) installs for the current user. If .NET 10 (x64) or Windows App Runtime 2 (x64, 2.4 or later) is missing, Setup uses WinGet to download and install it. This may require internet access and administrator approval.
+- **Portable** (`VoxInk-vX.Y.Z-win-x64.zip`) includes both runtimes. Extract the whole archive and run `VoxInk.exe`. Use this version if WinGet is unavailable.
 
 ## Settings
 
-- **Startup** — Start at sign-in, minimize to the tray or load the last model automatically. All three options are off by default.
-- **Post-processing** — Chinese text formatting is on by default. Formatting for numbers, times, model names and math expressions is optional.
+- **Startup** — The last model loads automatically by default. Start at sign-in and minimize to the tray are off by default.
+- **Post-processing** — Chinese typography and formatting for numbers, times, model names and math expressions are both on by default.
 
 ## Models and downloads
 
