@@ -2,6 +2,8 @@
 
 Local push-to-talk dictation for Windows 11 24H2 or later (x64), powered by Qwen3-ASR. Built with C# and WinUI 3. No Python required.
 
+<img src="docs/screenshots/dictation.png" width="680" alt="VoxInk showing the original and formatted text from the last dictation">
+
 ## Requirements
 
 - A GPU with CUDA or Vulkan support and a compatible driver. VoxInk has no automatic CPU fallback.
