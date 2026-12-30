@@ -86,10 +86,19 @@ public sealed class RegressionTests
     [DataRow("编号零零七，三點一四，二〇二六年", "编号 007，3.14，2026 年")]
     [DataRow("3 点 1415926535897932384626433832795028841971。", "3.1415926535897932384626433832795028841971。")]
     [DataRow("三 点 1400、3點零五、0 点 00100、3 点 5 点 6", "3.1400、3.05、0.00100、3.5.6")]
-    [DataRow("3 点 15 分出发，下午 4 點 05 分到。", "3 点 15 分出发，下午 4 點 05 分到。")]
+    [DataRow("3 点 15 分出发，下午 4 點 05 分到。", "3:15 出发，下午 4:05 到。")]
+    [DataRow("三点二十七。三点二七。三点二十七分。三点一四一五九。", "3:27。3.27。3:27。3.14159。")]
+    [DataRow("上午九点半，下午两点一刻，晚上八点三刻。", "上午 9:30，下午 2:15，晚上 8:45。")]
+    [DataRow("明天上午十点开会，下午 3 点 27 出发。", "明天上午 10:00 开会，下午 3:27 出发。")]
+    [DataRow("零点零五分零九秒，二十三时五十九分五十九秒。", "0:05:09，23:59:59。")]
+    [DataRow("三點二十七，三点整，下午三点。", "3:27，3:00，下午 3:00。")]
+    [DataRow("三点。", "3:00。")]
+    [DataRow("星期三三点半，周五十点钟，六点十分一起走。", "星期三 3:30，周五 10:00，6:10 一起走。")]
+    [DataRow("多一点点，等十分钟。", "多一点点，等 10 分钟。")]
+    [DataRow("3 点 27，三点五，三点五点六。", "3.27，3.5，3.5.6。")]
     [DataRow("负 3 点 14 加 2 点 50", "-3.14 + 2.50")]
     [DataRow("两千零三十元，一万一千人，十二亿三千四百五十六万七千八百九十", "2030 元，11000 人，1234567890")]
-    [DataRow("星期三一起去四川，三点五分出发。", "星期三一起去四川，3 点 5 分出发。")]
+    [DataRow("星期三一起去四川，三点五分出发。", "星期三一起去四川，3:05 出发。")]
     [DataRow("三心二意，七上八下，四面八方。", "三心二意，七上八下，四面八方。")]
     [DataRow("代码`二零一七`和三十八", "代码 `二零一七` 和 38")]
     public void ConvertsSpokenNumbers(string input, string expected)
@@ -103,6 +112,9 @@ public sealed class RegressionTests
     {
         const string input = "有三十八棵树,用VoxInk";
         Assert.AreEqual(input, DictationText.Format(input, false, false));
+        Assert.AreEqual("三点二十七。", DictationText.Format("三点二十七。", true, false));
+        Assert.AreEqual("三点二十七。", DictationText.Format("三点二十七。", false, false));
+        Assert.AreEqual("3:27。", DictationText.Format("三点二十七。", false, true));
         Assert.AreEqual("3.1400", DictationText.Format("3 点 1400", false, true));
         Assert.AreEqual("3 点 1400", DictationText.Format("3 点 1400", true, false));
         Assert.AreEqual("一加一等于 2。", DictationText.Format("一加一等于 2。", true, false));

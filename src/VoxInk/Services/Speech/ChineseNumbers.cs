@@ -3,7 +3,7 @@ using System.Text.RegularExpressions;
 
 namespace VoxInk;
 
-internal static class ChineseNumbers
+internal static partial class ChineseNumbers
 {
     // Protect whole expressions, not the digit sequences within them.
     static readonly Regex Fixed = new(
@@ -43,6 +43,7 @@ internal static class ChineseNumbers
 
     public static string Convert(string text)
     {
+        text = ClockTime.Replace(text, m => FormatTime(text, m));
         text = MobilePrefix.Replace(text, m => m.Groups["lead"].Value + "+" + ReadDigits(m.Groups["number"].Value));
         text = ApproximateTens.Replace(text, m =>
         {

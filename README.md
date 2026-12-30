@@ -12,7 +12,7 @@ Run `dist\VoxInk.exe` with the rest of the `dist` folder intact.
 ## Settings
 
 - **Startup** — Start at sign-in, minimize to the tray or load the last model automatically. All three options are off by default.
-- **Post-processing** — Chinese text formatting is on by default. Formatting for numbers, model names and math expressions is optional.
+- **Post-processing** — Chinese text formatting is on by default. Formatting for numbers, times, model names and math expressions is optional.
 
 ## Models and downloads
 
