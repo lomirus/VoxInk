@@ -20,6 +20,11 @@ dotnet publish src/VoxInk -c Release --no-build "-p:Version=$version" -o $portab
 dotnet publish src/VoxInk -c Release "-p:Version=$version" --artifacts-path "$work/build" `
     --no-self-contained -p:WindowsAppSDKSelfContained=false -o $lean
 foreach ($out in $portable, $lean) {
+    foreach ($dll in 'DirectML.dll','onnxruntime.dll') {
+        if ((Test-Path "$out/$dll") -or (Select-String -Path "$out/VoxInk.deps.json" -SimpleMatch "/$dll`"" -Quiet)) {
+            throw "Unexpected Windows ML dependency in $out -- $dll"
+        }
+    }
     Copy-Item LICENSE $out
     $exe = Get-Item "$out/VoxInk.exe"
     if ($exe.VersionInfo.ProductVersion.Split('+')[0] -ne $version) { throw 'Incorrect product version' }

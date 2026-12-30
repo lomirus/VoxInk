@@ -18,6 +18,8 @@
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <Content Include="Assets\VoxInk.ico" Link="VoxInk.ico" TargetPath="VoxInk.ico" CopyToOutputDirectory="PreserveNewest"/>
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.4.0"/>
+    <!-- Speech runs in llama-server. Exclude the unused Windows ML bindings and native runtimes. -->
+    <PackageReference Include="Microsoft.Windows.AI.MachineLearning" Version="2.1.74" ExcludeAssets="all" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.4654"/>
     <PackageReference Include="NAudio.Wasapi" Version="2.2.1"/>
   </ItemGroup>
