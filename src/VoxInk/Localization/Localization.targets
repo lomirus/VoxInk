@@ -1,0 +1,10 @@
+<Project>
+  <ItemGroup>
+    <EmbeddedResource Update="Localization\Strings.resx;$(AppSource)\Localization\Strings.resx">
+      <StronglyTypedLanguage>C#</StronglyTypedLanguage>
+      <StronglyTypedNamespace>VoxInk.Localization</StronglyTypedNamespace>
+      <StronglyTypedClassName>Strings</StronglyTypedClassName>
+      <PublicClass>true</PublicClass>
+    </EmbeddedResource>
+  </ItemGroup>
+</Project>

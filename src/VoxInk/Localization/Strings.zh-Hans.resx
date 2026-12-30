@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Back" xml:space="preserve"><value>返回</value></data>
+  <data name="Bf16Hint" xml:space="preserve"><value>16 位权重，需要更多显存</value></data>
+  <data name="Breakdown" xml:space="preserve"><value>模型 {0}，运行组件 {1}</value></data>
+  <data name="Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="CancelDetail" xml:space="preserve"><value>将删除本次下载未完成的文件。已下载完成的模型和组件会保留。</value></data>
+  <data name="CancelDownload" xml:space="preserve"><value>取消下载</value></data>
+  <data name="Canceled" xml:space="preserve"><value>已取消</value></data>
+  <data name="CancelLoading" xml:space="preserve"><value>取消加载</value></data>
+  <data name="CancelTitle" xml:space="preserve"><value>取消下载？</value></data>
+  <data name="CapsHint" xml:space="preserve"><value>长按 0.3 秒开始听写，短按切换大小写。</value></data>
+  <data name="ChangeFolder" xml:space="preserve"><value>更改下载位置</value></data>
+  <data name="ChecksumFailed" xml:space="preserve"><value>校验失败，请重新下载。</value></data>
+  <data name="ChooseSource" xml:space="preserve"><value>请选择下载源</value></data>
+  <data name="ChooseSourceHint" xml:space="preserve"><value>请选择下载源。</value></data>
+  <data name="ConfirmDownload" xml:space="preserve"><value>确认下载</value></data>
+  <data name="ConfirmHint" xml:space="preserve"><value>确认后才会开始下载。</value></data>
+  <data name="Connecting" xml:space="preserve"><value>正在连接 {0}</value></data>
+  <data name="Copied" xml:space="preserve"><value>已复制</value></data>
+  <data name="Copy" xml:space="preserve"><value>复制</value></data>
+  <data name="CopyManually" xml:space="preserve"><value>未自动输入，请手动复制结果。</value></data>
+  <data name="DataWarning" xml:space="preserve"><value>请确认当前网络和可用流量。下载失败不会自动切换来源。</value></data>
+  <data name="Dictation" xml:space="preserve"><value>语音听写</value></data>
+  <data name="DictationShortcut" xml:space="preserve"><value>听写快捷键</value></data>
+  <data name="DownloadAndLoad" xml:space="preserve"><value>下载并加载</value></data>
+  <data name="DownloadCanceled" xml:space="preserve"><value>已取消下载</value></data>
+  <data name="DownloadFolder" xml:space="preserve"><value>默认下载位置</value></data>
+  <data name="Downloading" xml:space="preserve"><value>正在下载</value></data>
+  <data name="DownloadProgress" xml:space="preserve"><value>下载进度</value></data>
+  <data name="Engine" xml:space="preserve"><value>推理引擎</value></data>
+  <data name="EngineExited" xml:space="preserve"><value>引擎退出 ({0})，请检查 GPU 驱动或切换加速方式。</value></data>
+  <data name="Estimate" xml:space="preserve"><value>预计下载 {0}</value></data>
+  <data name="ExistingMismatch" xml:space="preserve"><value>已有文件与版本不符，已保留原件，请更换目录。</value></data>
+  <data name="ExitApp" xml:space="preserve"><value>退出 VoxInk</value></data>
+  <data name="Failed" xml:space="preserve"><value>操作失败</value></data>
+  <data name="GitHubHost" xml:space="preserve"><value>GitHub（github.com）</value></data>
+  <data name="GitHubSource" xml:space="preserve"><value>模型  huggingface.co
+组件  github.com</value></data>
+  <data name="HoldHint" xml:space="preserve"><value>按住 {0} 说话，松开后输入。</value></data>
+  <data name="HttpFailure" xml:space="preserve"><value>{0} 返回 HTTP {1}，无法下载 {2}。请重试或手动切换下载源。</value></data>
+  <data name="HuggingFaceHost" xml:space="preserve"><value>Hugging Face（huggingface.co）</value></data>
+  <data name="Import" xml:space="preserve"><value>导入模型</value></data>
+  <data name="ImportChecksumFailed" xml:space="preserve"><value>{0} 校验失败，原文件已保留。</value></data>
+  <data name="ImportFailed" xml:space="preserve"><value>导入失败</value></data>
+  <data name="ImportLocal" xml:space="preserve"><value>导入本地模型</value></data>
+  <data name="ImportSuccess" xml:space="preserve"><value>导入成功</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>传输不完整，可继续下载。</value></data>
+  <data name="Installed" xml:space="preserve"><value>已安装</value></data>
+  <data name="InstalledHint" xml:space="preserve"><value>已安装，可加载模型。</value></data>
+  <data name="Installing" xml:space="preserve"><value>正在安装运行组件</value></data>
+  <data name="InvalidModel" xml:space="preserve"><value>无法识别此 GGUF 文件。请选择 Qwen3-ASR 的 Q8_0 或 BF16 模型，保留原文件名。</value></data>
+  <data name="InvalidModelSize" xml:space="preserve"><value>{0} 大小不符，请检查版本或下载完整性。</value></data>
+  <data name="InvalidShortcut" xml:space="preserve"><value>字母或数字需搭配 Ctrl 或 Alt。</value></data>
+  <data name="InvalidUrl" xml:space="preserve"><value>下载地址无效。</value></data>
+  <data name="KeepProgress" xml:space="preserve"><value>保留进度</value></data>
+  <data name="Key" xml:space="preserve"><value>主键</value></data>
+  <data name="Language" xml:space="preserve"><value>显示语言</value></data>
+  <data name="LargeHint" xml:space="preserve"><value>适合日常听写</value></data>
+  <data name="LastDictation" xml:space="preserve"><value>上次听写</value></data>
+  <data name="Linked" xml:space="preserve"><value>已关联本地模型。</value></data>
+  <data name="LinkedOffline" xml:space="preserve"><value>已关联本地模型，无需下载。</value></data>
+  <data name="Listening" xml:space="preserve"><value>正在听写… 松开按键完成，Esc 取消。</value></data>
+  <data name="LoadHint" xml:space="preserve"><value>加载模型后，按住 {0} 说话，松开后输入。</value></data>
+  <data name="Loading" xml:space="preserve"><value>正在加载</value></data>
+  <data name="LoadingCanceled" xml:space="preserve"><value>已取消加载</value></data>
+  <data name="LoadingModel" xml:space="preserve"><value>正在加载模型…</value></data>
+  <data name="LoadModel" xml:space="preserve"><value>加载模型</value></data>
+  <data name="LocalHint" xml:space="preserve"><value>选择主模型或 mmproj 文件，不复制文件。</value></data>
+  <data name="Manage" xml:space="preserve"><value>管理模型</value></data>
+  <data name="ManageDetail" xml:space="preserve"><value>当前模型会从显存中卸载，已下载的文件会保留。</value></data>
+  <data name="ManageHint" xml:space="preserve"><value>切换模型会保留已下载的文件。</value></data>
+  <data name="ManageTitle" xml:space="preserve"><value>暂停听写并管理模型？</value></data>
+  <data name="ManageTooltip" xml:space="preserve"><value>管理模型和推理引擎</value></data>
+  <data name="ManifestMismatch" xml:space="preserve"><value>文件大小与清单不符，已停止。</value></data>
+  <data name="MicrophoneRequired" xml:space="preserve"><value>请使用单声道或双声道麦克风。</value></data>
+  <data name="MissingFile" xml:space="preserve"><value>找不到 {0}。请将主模型和对应的 mmproj 文件放在同一文件夹。</value></data>
+  <data name="MissingImport" xml:space="preserve"><value>找不到已导入的文件，请重新导入或解除关联。</value></data>
+  <data name="MissingRepo" xml:space="preserve"><value>缺少模型仓库信息</value></data>
+  <data name="ModelDownload" xml:space="preserve"><value>模型下载</value></data>
+  <data name="ModelScopeHost" xml:space="preserve"><value>魔搭（modelscope.cn）</value></data>
+  <data name="ModelSize" xml:space="preserve"><value>模型规模</value></data>
+  <data name="Modifiers" xml:space="preserve"><value>组合键</value></data>
+  <data name="NoDownload" xml:space="preserve"><value>无需下载</value></data>
+  <data name="None" xml:space="preserve"><value>无</value></data>
+  <data name="NoSpeech" xml:space="preserve"><value>没有识别到语音。</value></data>
+  <data name="Offline" xml:space="preserve"><value>无需联网</value></data>
+  <data name="OversizedPart" xml:space="preserve"><value>临时文件过大，请检查 {0}</value></data>
+  <data name="Paused" xml:space="preserve"><value>已暂停</value></data>
+  <data name="PauseDownload" xml:space="preserve"><value>暂停下载</value></data>
+  <data name="PauseManage" xml:space="preserve"><value>暂停并管理</value></data>
+  <data name="PracticeHint" xml:space="preserve"><value>将光标放在要输入文字的位置，按住听写快捷键说话。按 Esc 可取消。</value></data>
+  <data name="Precision" xml:space="preserve"><value>权重精度</value></data>
+  <data name="ProgressChanged" xml:space="preserve"><value>文件进度已变化，请重新确认下载量。</value></data>
+  <data name="ProxyHost" xml:space="preserve"><value>第三方 GH-Proxy（gh-proxy.com）</value></data>
+  <data name="ProxySource" xml:space="preserve"><value>模型  modelscope.cn
+组件  gh-proxy.com（第三方）</value></data>
+  <data name="QuantizedHint" xml:space="preserve"><value>8 位量化，节省显存</value></data>
+  <data name="RangeMismatch" xml:space="preserve"><value>下载分段不匹配，已停止。</value></data>
+  <data name="Ready" xml:space="preserve"><value>已就绪</value></data>
+  <data name="ReadyHint" xml:space="preserve"><value>已就绪，使用默认麦克风</value></data>
+  <data name="RecognitionFailed" xml:space="preserve"><value>识别服务未启动</value></data>
+  <data name="RecognitionStopped" xml:space="preserve"><value>识别服务已停止，请重新加载。</value></data>
+  <data name="RecordingLimit" xml:space="preserve"><value>单次录音限 60 秒，请分段输入。</value></data>
+  <data name="RedirectBlocked" xml:space="preserve"><value>已阻止跳转到其他下载源，请手动切换。</value></data>
+  <data name="Reimport" xml:space="preserve"><value>重新导入</value></data>
+  <data name="Remaining" xml:space="preserve"><value>剩余 {0}</value></data>
+  <data name="Restore" xml:space="preserve"><value>恢复默认值</value></data>
+  <data name="ResultTooLong" xml:space="preserve"><value>结果过长，请分段录音。</value></data>
+  <data name="Resume" xml:space="preserve"><value>继续下载</value></data>
+  <data name="ResumeRejected" xml:space="preserve"><value>下载源未接受续传，已停止并保留进度。请更换下载源。</value></data>
+  <data name="Runtime" xml:space="preserve"><value>运行组件</value></data>
+  <data name="RuntimeNeeded" xml:space="preserve"><value>模型使用本地文件，仅需下载运行组件。</value></data>
+  <data name="RuntimeOnly" xml:space="preserve"><value>仅用于运行组件</value></data>
+  <data name="Sample" xml:space="preserve"><value>明天上午十点开会，记得带上设计稿。</value></data>
+  <data name="SaveLanguageError" xml:space="preserve"><value>无法保存显示语言。</value></data>
+  <data name="SaveShortcut" xml:space="preserve"><value>保存快捷键</value></data>
+  <data name="Sent" xml:space="preserve"><value>已发送到原窗口</value></data>
+  <data name="ServiceStopped" xml:space="preserve"><value>服务已停止，请重新加载模型。</value></data>
+  <data name="SetFolder" xml:space="preserve"><value>设为下载位置</value></data>
+  <data name="Settings" xml:space="preserve"><value>设置</value></data>
+  <data name="Setup" xml:space="preserve"><value>配置语音听写</value></data>
+  <data name="SetupHint" xml:space="preserve"><value>下载语音模型，或导入已有的 GGUF 文件。</value></data>
+  <data name="ShortcutConflict" xml:space="preserve"><value>此快捷键不可用，请换一个组合。</value></data>
+  <data name="ShortcutHint" xml:space="preserve"><value>加载模型后，全局快捷键才会生效。若其他语音软件也使用 CapsLock，请为其中一个更换快捷键。</value></data>
+  <data name="ShortcutPreview" xml:space="preserve"><value>按住 {0} 说话，松开主键结束听写。</value></data>
+  <data name="ShortcutSaved" xml:space="preserve"><value>已保存，当前快捷键为 {0}。</value></data>
+  <data name="ShortcutUnavailable" xml:space="preserve"><value>{0} 不可用，请在设置中更换快捷键。</value></data>
+  <data name="SizeExceeded" xml:space="preserve"><value>下载超出预期大小，已停止。</value></data>
+  <data name="SmallHint" xml:space="preserve"><value>模型更小，资源占用更低</value></data>
+  <data name="Source" xml:space="preserve"><value>下载源</value></data>
+  <data name="SourceError" xml:space="preserve"><value>下载源返回 {0}，请重试或手动切换来源。</value></data>
+  <data name="SourceHint" xml:space="preserve"><value>下载前可核对文件来源和流量。</value></data>
+  <data name="StartDictation" xml:space="preserve"><value>开始听写</value></data>
+  <data name="SystemDefault" xml:space="preserve"><value>跟随系统</value></data>
+  <data name="TooManyRedirects" xml:space="preserve"><value>跳转次数过多，已停止。</value></data>
+  <data name="TooShort" xml:space="preserve"><value>录音太短，请按住再说话。</value></data>
+  <data name="Transcribing" xml:space="preserve"><value>正在识别…</value></data>
+  <data name="TransferComplete" xml:space="preserve"><value>文件传输完成</value></data>
+  <data name="TrayError" xml:space="preserve"><value>托盘初始化失败</value></data>
+  <data name="TrayExit" xml:space="preserve"><value>退出(&amp;X)</value></data>
+  <data name="TrayHint" xml:space="preserve"><value>点击托盘图标可重新打开窗口，右键选择“退出”可关闭程序。</value></data>
+  <data name="TrayListening" xml:space="preserve"><value>VoxInk：正在听写</value></data>
+  <data name="TrayOpen" xml:space="preserve"><value>打开 VoxInk(&amp;O)</value></data>
+  <data name="TraySettings" xml:space="preserve"><value>设置(&amp;S)</value></data>
+  <data name="TrayTitle" xml:space="preserve"><value>VoxInk 已最小化到系统托盘</value></data>
+  <data name="TrayTranscribing" xml:space="preserve"><value>VoxInk：识别中</value></data>
+  <data name="Unlink" xml:space="preserve"><value>解除关联</value></data>
+  <data name="Unlinked" xml:space="preserve"><value>已解除关联，原文件保留。</value></data>
+  <data name="UnlinkHint" xml:space="preserve"><value>只解除关联，不删除模型文件</value></data>
+  <data name="Unload" xml:space="preserve"><value>释放显存</value></data>
+  <data name="Unloaded" xml:space="preserve"><value>已释放模型和显存。</value></data>
+  <data name="VerifyAndLoad" xml:space="preserve"><value>将校验本地文件并加载模型。</value></data>
+  <data name="VerifyFile" xml:space="preserve"><value>正在校验 {0}</value></data>
+  <data name="Verifying" xml:space="preserve"><value>正在校验</value></data>
+  <data name="VerifyLocal" xml:space="preserve"><value>正在校验本地模型</value></data>
+  <data name="WaitForDictation" xml:space="preserve"><value>请在听写结束后修改。</value></data>
+</root>

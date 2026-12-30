@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/VoxInk/VoxInk.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/VoxInk.Tests/VoxInk.Tests.csproj" />
+  </Folder>
+</Solution>

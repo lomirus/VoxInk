@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Back" xml:space="preserve"><value>Back</value></data>
+  <data name="Bf16Hint" xml:space="preserve"><value>16-bit weights use more GPU memory</value></data>
+  <data name="Breakdown" xml:space="preserve"><value>Model {0}, runtime {1}</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="CancelDetail" xml:space="preserve"><value>Only incomplete files for this download will be removed. Completed models and runtimes will be kept.</value></data>
+  <data name="CancelDownload" xml:space="preserve"><value>Cancel download</value></data>
+  <data name="Canceled" xml:space="preserve"><value>Canceled</value></data>
+  <data name="CancelLoading" xml:space="preserve"><value>Cancel loading</value></data>
+  <data name="CancelTitle" xml:space="preserve"><value>Cancel download?</value></data>
+  <data name="CapsHint" xml:space="preserve"><value>Hold for 0.3 seconds to dictate. Tap to toggle Caps Lock.</value></data>
+  <data name="ChangeFolder" xml:space="preserve"><value>Change folder</value></data>
+  <data name="ChecksumFailed" xml:space="preserve"><value>Verification failed. Download the file again.</value></data>
+  <data name="ChooseSource" xml:space="preserve"><value>Choose a download source</value></data>
+  <data name="ChooseSourceHint" xml:space="preserve"><value>Choose a download source.</value></data>
+  <data name="ConfirmDownload" xml:space="preserve"><value>Confirm download</value></data>
+  <data name="ConfirmHint" xml:space="preserve"><value>The download starts only after you confirm.</value></data>
+  <data name="Connecting" xml:space="preserve"><value>Connecting to {0}</value></data>
+  <data name="Copied" xml:space="preserve"><value>Copied</value></data>
+  <data name="Copy" xml:space="preserve"><value>Copy</value></data>
+  <data name="CopyManually" xml:space="preserve"><value>Could not insert text. Copy the transcript manually.</value></data>
+  <data name="DataWarning" xml:space="preserve"><value>Check your connection and data allowance. VoxInk will not switch sources automatically if the download fails.</value></data>
+  <data name="Dictation" xml:space="preserve"><value>Dictation</value></data>
+  <data name="DictationShortcut" xml:space="preserve"><value>Dictation shortcut</value></data>
+  <data name="DownloadAndLoad" xml:space="preserve"><value>Download and load</value></data>
+  <data name="DownloadCanceled" xml:space="preserve"><value>Download canceled</value></data>
+  <data name="DownloadFolder" xml:space="preserve"><value>Default download folder</value></data>
+  <data name="Downloading" xml:space="preserve"><value>Downloading</value></data>
+  <data name="DownloadProgress" xml:space="preserve"><value>Download progress</value></data>
+  <data name="Engine" xml:space="preserve"><value>Inference engine</value></data>
+  <data name="EngineExited" xml:space="preserve"><value>Engine exited with code {0}. Check your GPU driver or choose another engine.</value></data>
+  <data name="Estimate" xml:space="preserve"><value>Estimated download {0}</value></data>
+  <data name="ExistingMismatch" xml:space="preserve"><value>The existing file does not match this version. It was kept intact. Choose another folder.</value></data>
+  <data name="ExitApp" xml:space="preserve"><value>Exit VoxInk</value></data>
+  <data name="Failed" xml:space="preserve"><value>Operation failed</value></data>
+  <data name="GitHubHost" xml:space="preserve"><value>GitHub (github.com)</value></data>
+  <data name="GitHubSource" xml:space="preserve"><value>Model from huggingface.co
+Runtime from github.com</value></data>
+  <data name="HoldHint" xml:space="preserve"><value>Hold {0} to speak and release to type.</value></data>
+  <data name="HttpFailure" xml:space="preserve"><value>{0} returned HTTP {1} for {2}. Try again or choose another download source.</value></data>
+  <data name="HuggingFaceHost" xml:space="preserve"><value>Hugging Face (huggingface.co)</value></data>
+  <data name="Import" xml:space="preserve"><value>Import model</value></data>
+  <data name="ImportChecksumFailed" xml:space="preserve"><value>{0} failed verification. The original file is unchanged.</value></data>
+  <data name="ImportFailed" xml:space="preserve"><value>Import failed</value></data>
+  <data name="ImportLocal" xml:space="preserve"><value>Import local model</value></data>
+  <data name="ImportSuccess" xml:space="preserve"><value>Import successful</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>Download incomplete. You can resume it.</value></data>
+  <data name="Installed" xml:space="preserve"><value>Installed</value></data>
+  <data name="InstalledHint" xml:space="preserve"><value>Model installed and ready to load.</value></data>
+  <data name="Installing" xml:space="preserve"><value>Installing runtime</value></data>
+  <data name="InvalidModel" xml:space="preserve"><value>Unrecognized GGUF file. Select a Qwen3-ASR Q8_0 or BF16 model with its original filename.</value></data>
+  <data name="InvalidModelSize" xml:space="preserve"><value>The size of {0} is incorrect. Check the version and make sure the download is complete.</value></data>
+  <data name="InvalidShortcut" xml:space="preserve"><value>Letters and numbers require Ctrl or Alt.</value></data>
+  <data name="InvalidUrl" xml:space="preserve"><value>Invalid download URL.</value></data>
+  <data name="KeepProgress" xml:space="preserve"><value>Keep progress</value></data>
+  <data name="Key" xml:space="preserve"><value>Key</value></data>
+  <data name="Language" xml:space="preserve"><value>Display language</value></data>
+  <data name="LargeHint" xml:space="preserve"><value>For everyday dictation</value></data>
+  <data name="LastDictation" xml:space="preserve"><value>Last dictation</value></data>
+  <data name="Linked" xml:space="preserve"><value>Local model linked.</value></data>
+  <data name="LinkedOffline" xml:space="preserve"><value>Local model linked. No download needed.</value></data>
+  <data name="Listening" xml:space="preserve"><value>Listening… Release to finish or press Esc to cancel.</value></data>
+  <data name="LoadHint" xml:space="preserve"><value>Load the model, then hold {0} to speak and release to type.</value></data>
+  <data name="Loading" xml:space="preserve"><value>Loading</value></data>
+  <data name="LoadingCanceled" xml:space="preserve"><value>Loading canceled</value></data>
+  <data name="LoadingModel" xml:space="preserve"><value>Loading model…</value></data>
+  <data name="LoadModel" xml:space="preserve"><value>Load model</value></data>
+  <data name="LocalHint" xml:space="preserve"><value>Select the model or mmproj file to use it in place.</value></data>
+  <data name="Manage" xml:space="preserve"><value>Manage models</value></data>
+  <data name="ManageDetail" xml:space="preserve"><value>The model will be unloaded from GPU memory. Downloaded files will be kept.</value></data>
+  <data name="ManageHint" xml:space="preserve"><value>Switching models keeps your downloaded files.</value></data>
+  <data name="ManageTitle" xml:space="preserve"><value>Pause dictation to manage models?</value></data>
+  <data name="ManageTooltip" xml:space="preserve"><value>Manage models and inference engine</value></data>
+  <data name="ManifestMismatch" xml:space="preserve"><value>Download stopped because the file size differs from the manifest.</value></data>
+  <data name="MicrophoneRequired" xml:space="preserve"><value>Use a mono or stereo microphone.</value></data>
+  <data name="MissingFile" xml:space="preserve"><value>Could not find {0}. Keep the model and its matching mmproj file in the same folder.</value></data>
+  <data name="MissingImport" xml:space="preserve"><value>Imported files are missing. Import the model again or unlink it.</value></data>
+  <data name="MissingRepo" xml:space="preserve"><value>Missing model repository information.</value></data>
+  <data name="ModelDownload" xml:space="preserve"><value>Model download</value></data>
+  <data name="ModelScopeHost" xml:space="preserve"><value>ModelScope (modelscope.cn)</value></data>
+  <data name="ModelSize" xml:space="preserve"><value>Model size</value></data>
+  <data name="Modifiers" xml:space="preserve"><value>Modifiers</value></data>
+  <data name="NoDownload" xml:space="preserve"><value>No download needed</value></data>
+  <data name="None" xml:space="preserve"><value>None</value></data>
+  <data name="NoSpeech" xml:space="preserve"><value>No speech detected.</value></data>
+  <data name="Offline" xml:space="preserve"><value>No network required</value></data>
+  <data name="OversizedPart" xml:space="preserve"><value>The partial file is too large. Check {0}.</value></data>
+  <data name="Paused" xml:space="preserve"><value>Paused</value></data>
+  <data name="PauseDownload" xml:space="preserve"><value>Pause download</value></data>
+  <data name="PauseManage" xml:space="preserve"><value>Pause and manage</value></data>
+  <data name="PracticeHint" xml:space="preserve"><value>Place the cursor where you want to type and hold the dictation shortcut. Press Esc to cancel.</value></data>
+  <data name="Precision" xml:space="preserve"><value>Weight precision</value></data>
+  <data name="ProgressChanged" xml:space="preserve"><value>File progress changed. Confirm the new download size.</value></data>
+  <data name="ProxyHost" xml:space="preserve"><value>GH-Proxy (gh-proxy.com, third party)</value></data>
+  <data name="ProxySource" xml:space="preserve"><value>Model from modelscope.cn
+Runtime from gh-proxy.com (third party)</value></data>
+  <data name="QuantizedHint" xml:space="preserve"><value>8-bit quantization saves GPU memory</value></data>
+  <data name="RangeMismatch" xml:space="preserve"><value>Download stopped because the file segment did not match.</value></data>
+  <data name="Ready" xml:space="preserve"><value>Ready</value></data>
+  <data name="ReadyHint" xml:space="preserve"><value>Ready to dictate with the default microphone</value></data>
+  <data name="RecognitionFailed" xml:space="preserve"><value>Could not start speech recognition.</value></data>
+  <data name="RecognitionStopped" xml:space="preserve"><value>Speech recognition stopped. Reload the model.</value></data>
+  <data name="RecordingLimit" xml:space="preserve"><value>Recordings are limited to 60 seconds. Dictate in shorter segments.</value></data>
+  <data name="RedirectBlocked" xml:space="preserve"><value>Redirect to another source blocked. Choose a different source manually.</value></data>
+  <data name="Reimport" xml:space="preserve"><value>Import again</value></data>
+  <data name="Remaining" xml:space="preserve"><value>{0} remaining</value></data>
+  <data name="Restore" xml:space="preserve"><value>Restore defaults</value></data>
+  <data name="ResultTooLong" xml:space="preserve"><value>Transcript too long. Record shorter segments.</value></data>
+  <data name="Resume" xml:space="preserve"><value>Resume download</value></data>
+  <data name="ResumeRejected" xml:space="preserve"><value>This source does not support resuming. Your progress is saved. Choose another source.</value></data>
+  <data name="Runtime" xml:space="preserve"><value>Runtime</value></data>
+  <data name="RuntimeNeeded" xml:space="preserve"><value>Using local model files. Only the runtime needs to be downloaded.</value></data>
+  <data name="RuntimeOnly" xml:space="preserve"><value>For the runtime only</value></data>
+  <data name="Sample" xml:space="preserve"><value>We meet at ten tomorrow morning. Remember to bring the designs.</value></data>
+  <data name="SaveLanguageError" xml:space="preserve"><value>Could not save the display language.</value></data>
+  <data name="SaveShortcut" xml:space="preserve"><value>Save shortcut</value></data>
+  <data name="Sent" xml:space="preserve"><value>Sent to the original window</value></data>
+  <data name="ServiceStopped" xml:space="preserve"><value>Service stopped. Reload the model.</value></data>
+  <data name="SetFolder" xml:space="preserve"><value>Use as download folder</value></data>
+  <data name="Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Setup" xml:space="preserve"><value>Set up dictation</value></data>
+  <data name="SetupHint" xml:space="preserve"><value>Download a speech model or import existing GGUF files.</value></data>
+  <data name="ShortcutConflict" xml:space="preserve"><value>This shortcut is unavailable. Try another combination.</value></data>
+  <data name="ShortcutHint" xml:space="preserve"><value>The global shortcut works once a model is loaded. If another app uses CapsLock, change one of the shortcuts.</value></data>
+  <data name="ShortcutPreview" xml:space="preserve"><value>Hold {0} to speak. Release the main key to finish.</value></data>
+  <data name="ShortcutSaved" xml:space="preserve"><value>Shortcut saved. Hold {0} to dictate.</value></data>
+  <data name="ShortcutUnavailable" xml:space="preserve"><value>{0} is unavailable. Choose another shortcut in Settings.</value></data>
+  <data name="SizeExceeded" xml:space="preserve"><value>Download stopped because the file exceeded its expected size.</value></data>
+  <data name="SmallHint" xml:space="preserve"><value>Smaller model with lower resource use</value></data>
+  <data name="Source" xml:space="preserve"><value>Download source</value></data>
+  <data name="SourceError" xml:space="preserve"><value>The source returned HTTP {0}. Try again or choose another source.</value></data>
+  <data name="SourceHint" xml:space="preserve"><value>Review the sources and download size before you start.</value></data>
+  <data name="StartDictation" xml:space="preserve"><value>Start dictating</value></data>
+  <data name="SystemDefault" xml:space="preserve"><value>System default</value></data>
+  <data name="TooManyRedirects" xml:space="preserve"><value>Download stopped after too many redirects.</value></data>
+  <data name="TooShort" xml:space="preserve"><value>Recording too short. Hold the shortcut while speaking.</value></data>
+  <data name="Transcribing" xml:space="preserve"><value>Transcribing…</value></data>
+  <data name="TransferComplete" xml:space="preserve"><value>Transfer complete</value></data>
+  <data name="TrayError" xml:space="preserve"><value>Could not initialize the system tray icon.</value></data>
+  <data name="TrayExit" xml:space="preserve"><value>E&amp;xit</value></data>
+  <data name="TrayHint" xml:space="preserve"><value>Click the tray icon to reopen VoxInk. To quit, right-click the icon and select Exit.</value></data>
+  <data name="TrayListening" xml:space="preserve"><value>VoxInk is listening</value></data>
+  <data name="TrayOpen" xml:space="preserve"><value>&amp;Open VoxInk</value></data>
+  <data name="TraySettings" xml:space="preserve"><value>&amp;Settings</value></data>
+  <data name="TrayTitle" xml:space="preserve"><value>VoxInk is running in the system tray</value></data>
+  <data name="TrayTranscribing" xml:space="preserve"><value>VoxInk is transcribing</value></data>
+  <data name="Unlink" xml:space="preserve"><value>Unlink</value></data>
+  <data name="Unlinked" xml:space="preserve"><value>Model unlinked. The original files are unchanged.</value></data>
+  <data name="UnlinkHint" xml:space="preserve"><value>Remove the link without deleting the model files</value></data>
+  <data name="Unload" xml:space="preserve"><value>Unload model</value></data>
+  <data name="Unloaded" xml:space="preserve"><value>Model unloaded and GPU memory released.</value></data>
+  <data name="VerifyAndLoad" xml:space="preserve"><value>VoxInk will verify local files and load the model.</value></data>
+  <data name="VerifyFile" xml:space="preserve"><value>Verifying {0}</value></data>
+  <data name="Verifying" xml:space="preserve"><value>Verifying</value></data>
+  <data name="VerifyLocal" xml:space="preserve"><value>Verifying local model</value></data>
+  <data name="WaitForDictation" xml:space="preserve"><value>Wait until dictation finishes before changing the shortcut.</value></data>
+</root>

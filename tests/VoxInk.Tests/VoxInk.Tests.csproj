@@ -1,0 +1,21 @@
+<Project Sdk="MSTest.Sdk/4.3.3">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AppSource>..\..\src\VoxInk</AppSource>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(AppSource)\Models\**\*.cs;$(AppSource)\Services\**\*.cs;$(AppSource)\Platform\**\*.cs;$(AppSource)\ViewModels\**\*.cs" />
+    <PackageReference Include="NAudio.Wasapi" Version="2.2.1" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="$(AppSource)\Localization\*.cs" />
+    <EmbeddedResource Include="$(AppSource)\Localization\*.resx" Link="Localization\%(Filename)%(Extension)" />
+  </ItemGroup>
+  <PropertyGroup>
+    <RootNamespace>VoxInk</RootNamespace>
+  </PropertyGroup>
+  <Import Project="$(AppSource)\Localization\Localization.targets" />
+</Project>
