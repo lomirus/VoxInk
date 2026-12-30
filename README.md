@@ -9,13 +9,10 @@ Local push-to-talk dictation for Windows 11 24H2 or later (x64), powered by Qwen
 
 Run `dist\VoxInk.exe` with the rest of the `dist` folder intact.
 
-Settings → Startup offers three independent options, all off by default. You can start VoxInk at Windows sign-in, start in the system tray, and automatically load the last successfully used model. Automatic loading uses local files only and skips pending model changes or paused downloads. Disable sign-in startup before moving or deleting the app folder, then enable it again from the new location if needed.
+## Settings
 
-## Chinese typography
-
-Settings → Post-processing enables automatic formatting by default. It applies the mechanical rules in the [Chinese Copywriting Guidelines](https://github.com/sparanoid/chinese-copywriting-guidelines) to new transcripts before display, copying and insertion. For example, `下载３GB，完成50 %了!` becomes `下载 3 GB，完成 50% 了！`.
-
-VoxInk recognizes common units, punctuation and a small list of product names. It tries to preserve links, email addresses and code. It does not infer the meaning of abbreviations. Turn formatting off when literal transcription is important.
+- **Startup** — Start at sign-in, minimize to the tray or load the last model automatically. All three options are off by default.
+- **Post-processing** — Chinese text formatting is on by default. Formatting for numbers, model names and math expressions is optional.
 
 ## Models and downloads
 

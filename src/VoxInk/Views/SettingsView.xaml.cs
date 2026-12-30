@@ -20,6 +20,7 @@ public sealed partial class SettingsView : UserControl
         language.SelectionChanged += ChangeLanguage;
         if (Environment.GetCommandLineArgs().Contains("--smoke")) return;
         spacing.IsChecked = Options.ChineseTypography;
+        numbers.IsChecked = Options.ConvertNumbers;
         tray.IsChecked = Options.InTray;
         autoLoad.IsChecked = Options.LoadModel;
         try { login.IsChecked = Options.AtLogin; }
@@ -46,6 +47,7 @@ public sealed partial class SettingsView : UserControl
             if (box == login) Options.AtLogin = enabled;
             else if (box == tray) Options.InTray = enabled;
             else if (box == autoLoad) Options.LoadModel = enabled;
+            else if (box == numbers) Options.ConvertNumbers = enabled;
             else Options.ChineseTypography = enabled;
             if (login.IsEnabled) optionError.Visibility = Visibility.Collapsed;
         }

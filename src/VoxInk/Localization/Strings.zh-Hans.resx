@@ -165,4 +165,5 @@
   <data name="AutoLoadModel" xml:space="preserve"><value>启动时自动加载上次使用的模型</value></data>
   <data name="PostProcessing" xml:space="preserve"><value>后处理</value></data>
   <data name="ChineseTypography" xml:space="preserve"><value>自动规范中文排版（空格、单位和标点）</value></data>
+  <data name="ConvertNumbers" xml:space="preserve"><value>自动规范数字、型号和数学表达式</value></data>
 </root>

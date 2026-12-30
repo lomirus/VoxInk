@@ -28,18 +28,26 @@ internal static class DictationText
         @"(?<![A-Za-z0-9_])[A-Za-z_][A-Za-z0-9_]*\([A-Za-z0-9_, ]*\)|C\+\+|C#|\.NET(?![A-Za-z0-9_])",
         RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
-    public static string Format(string text)
+    public static string Format(string text, bool typography = true, bool convertNumbers = false)
     {
+        if (!typography && !convertNumbers) return text;
         var parts = text.Split("```", StringSplitOptions.None);
         for (int i = 0; i < parts.Length; i += 2)
-            parts[i] = Regex.Replace(parts[i], @"[^\r\n]+", m => FormatLine(m.Value));
+            parts[i] = Regex.Replace(parts[i], @"[^\r\n]+", m => FormatLine(m.Value, typography, convertNumbers));
         return string.Join("```", parts);
     }
 
-    static string FormatLine(string line)
+    static string FormatLine(string line, bool typography, bool convertNumbers)
     {
         var saved = new Queue<string>();
         string s = Literal.Replace(line, m => { saved.Enqueue(m.Value); return "\uE000"; });
+        if (convertNumbers) s = ChineseNumbers.Convert(s);
+        if (typography) s = ApplyTypography(s);
+        return Regex.Replace(s, "\uE000", _ => saved.Dequeue());
+    }
+
+    static string ApplyTypography(string s)
+    {
         s = Regex.Replace(s, "[０-９]", m => ((char)(m.Value[0] - '０' + '0')).ToString());
         s = Regex.Replace(s, @"(?<=\d)．(?=\d)", ".");
         s = Regex.Replace(s, @"(?<=\d)[ \u3000]*[％%°‰]", m => m.Value[^1] == '％' ? "%" : m.Value[^1].ToString());
@@ -49,10 +57,11 @@ internal static class DictationText
             s = Regex.Replace(s, @"[A-Za-z0-9_]+", m => Names.GetValueOrDefault(m.Value, m.Value));
             s = ChinesePunctuation(s);
             s = Regex.Replace(s, "(?<=" + Han + @")[ \u3000]*(?=" + Western + @"|[+-]\d)", " ");
-            s = Regex.Replace(s, @"(?<=[A-Za-z0-9\uE000%°‰℃℉²³])[ \u3000]*(?=" + Han + ")", " ");
+            s = Regex.Replace(s, @"(?<=[A-Za-z0-9\uE000%°‰℃℉" + SpokenMath.Raised + @"])[ \u3000]*(?=" + Han + ")", " ");
+            s = Regex.Replace(s, "(?<=" + SpokenMath.GroupedPower + ")(?=" + Han + ")", " ");
             s = Regex.Replace(s, @"豆瓣 FM(?![a-zA-Z0-9])", "豆瓣FM");
         }
-        return Regex.Replace(s, "\uE000", _ => saved.Dequeue());
+        return s;
     }
 
     static string ChinesePunctuation(string s)
@@ -62,7 +71,7 @@ internal static class DictationText
             Regex.IsMatch(m.Value, Han) ? m.Value : Regex.Replace(m.Value, "[，。！？；：] *", mark =>
                 ",.!?;:"["，。！？；：".IndexOf(mark.Value[0])] +
                 (mark.Index + mark.Length < m.Length - 1 ? " " : "")));
-        s = Regex.Replace(s, @"\(([^()]+)\)", "（$1）");
+        s = Regex.Replace(s, @"(?<!\^)\(([^()]+)\)", "（$1）");
         // Preserve punctuation inside English sentences and numeric times or lists.
         s = Regex.Replace(s, @"[,;:!?]+|(?<!\.)\.(?!\.)", m =>
         {

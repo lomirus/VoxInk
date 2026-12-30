@@ -36,6 +36,11 @@ internal sealed class AppOptions(string folder)
         get => !File.Exists(Path.Combine(folder, "disable-chinese-typography"));
         set => SetFlag("disable-chinese-typography", !value);
     }
+    public bool ConvertNumbers
+    {
+        get => File.Exists(Path.Combine(folder, "convert-chinese-numbers"));
+        set => SetFlag("convert-chinese-numbers", value);
+    }
     void SetFlag(string name, bool enabled)
     {
         Directory.CreateDirectory(folder);

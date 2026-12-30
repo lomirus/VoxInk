@@ -165,4 +165,5 @@ Runtime from gh-proxy.com (third party)</value></data>
   <data name="AutoLoadModel" xml:space="preserve"><value>Load the last used model on startup</value></data>
   <data name="PostProcessing" xml:space="preserve"><value>Post-processing</value></data>
   <data name="ChineseTypography" xml:space="preserve"><value>Format Chinese text, units and punctuation</value></data>
+  <data name="ConvertNumbers" xml:space="preserve"><value>Format numbers, model names and math expressions</value></data>
 </root>

@@ -38,18 +38,102 @@ public sealed class RegressionTests
     }
 
     [TestMethod]
+    [DataRow("二零一七。三点五点六。AK 四七。AMD 七五零零 F。门前有三十八棵树。",
+        "2017。3.5.6。AK-47。AMD 7500F。门前有 38 棵树。")]
+    [DataRow("AK四七、AK 四十七、AK-四七、AK-47", "AK-47、AK-47、AK-47、AK-47")]
+    [DataRow("AK 47、AK47、ak 四七、AK470", "AK-47、AK-47、AK-47、AK470")]
+    [DataRow("HK4 幺 6。", "HK416。")]
+    [DataRow("三十几岁。十几个人。", "三十几岁。十几个人。")]
+    [DataRow("30 几岁。10 几个人。", "三十几岁。十几个人。")]
+    [DataRow("他 30 几岁，有二十 几本书，来了几十个人。", "他三十几岁，有二十几本书，来了几十个人。")]
+    [DataRow("四十幾歲、５０ 幾個人、一百二十几元、几百万元", "四十幾歲、五十幾個人、一百二十几元、几百万元")]
+    [DataRow("三十岁，十个人，三十几乎是十的三倍。", "30 岁，10 个人，30 几乎是 10 的 3 倍。")]
+    [DataRow("加 8613812345678。", "+8613812345678。")]
+    [DataRow("加 八六 幺三八 一二三四 五六七八。", "+8613812345678。")]
+    [DataRow("电话是加号 86 138 1234 5678。", "电话是 +8613812345678。")]
+    [DataRow("＋８６ １３８１２３４５６７８", "+8613812345678")]
+    [DataRow("添加 8613812345678，1 加 2，加 86。", "添加 8613812345678，1 + 2，加 86。")]
+    [DataRow("一加一等于 2。9 除以 3 等于 3。一加一不等于 3。根号 2。5 分之 8。正负 8。6 大于 2。负 9。派加 e 等于几？",
+        "1 + 1 = 2。9 ÷ 3 = 3。1 + 1 ≠ 3。√2。8/5。±8。6 > 2。-9。π + e = 几？")]
+    [DataRow("三分之一加三分之二等于一。", "1/3 + 2/3 = 1。")]
+    [DataRow("负三点五乘以二等于负七。", "-3.5 × 2 = -7。")]
+    [DataRow("十二减去六大于等于五，六小于十。", "12 - 6 ≥ 5，6 < 10。")]
+    [DataRow("根號二加正負三等於多少？", "√2 + ±3 = 多少？")]
+    [DataRow("正負√2、正负根号二、正負 根號 二、± √ 2", "±√2、±√2、±√2、±√2")]
+    [DataRow("二加正負√2等於多少？", "2 + ±√2 = 多少？")]
+    [DataRow("负根号三，五减二。", "-√3，5 - 2。")]
+    [DataRow("正负，x 的平方。", "±x²。")]
+    [DataRow("a 的 x 次方。a 的 x + 6 次方。一的 8/5 次方。n 的 1/2 次方。3 的平方根。3 的立方根。派的 2 次方。",
+        "aˣ。a^(x+6)。1^(8/5)。n^(1/2)。√3。∛3。π²。")]
+    [DataRow("a的x加六次方，n的二分之一次方，十的负三次方。", "a^(x+6)，n^(1/2)，10⁻³。")]
+    [DataRow("求a的x减六次方的值。", "求 a^(x-6) 的值。")]
+    [DataRow("求n的1 / 2次方的值。", "求 n^(1/2) 的值。")]
+    [DataRow("a的1/2次方加b的2/3次方", "a^(1/2) + b^(2/3)")]
+    [DataRow("求a的x次方和b的y次方的值。", "求 aˣ 和 bʸ 的值。")]
+    [DataRow("三的平方根加三的立方根等于几？", "√3 + ∛3 = 几？")]
+    [DataRow("a的x次方加b的y次方", "aˣ + bʸ")]
+    [DataRow("正負, X 的平方、正负x平方、± y 的立方", "±X²、±x²、±y³")]
+    [DataRow("x 的平方加 y 的平方等于 z 的平方。", "x² + y² = z²。")]
+    [DataRow("正负，先看符号。面积三十平方米。", "正负，先看符号。面积 30 平方米。")]
+    [DataRow("一加手机，派人加班，负责任，参加活动。", "一加手机，派人加班，负责任，参加活动。")]
+    [DataRow("加 86138123456789。", "加 86138123456789。")]
+    [DataRow("HK 四幺六、HK4一6、HK ４ 幺 ６、HK 四一六", "HK416、HK416、HK416、HK416")]
+    [DataRow("编号幺零幺，代号X9 幺 2。", "编号 101，代号 X912。")]
+    [DataRow("老幺和幺妹，别闹幺蛾子。", "老幺和幺妹，别闹幺蛾子。")]
+    [DataRow("用MP3 一起听，分组12 34。", "用 MP3 一起听，分组 12 34。")]
+    [DataRow("三八妇女节、三八線、七七事变、三八线、三八婦女節、七七事變", "三八妇女节、三八線、七七事变、三八线、三八婦女節、七七事變")]
+    [DataRow("三八妇女节有三十八人，七七事变发生于一九三七年。", "三八妇女节有 38 人，七七事变发生于 1937 年。")]
+    [DataRow("编号零零七，三點一四，二〇二六年", "编号 007，3.14，2026 年")]
+    [DataRow("3 点 1415926535897932384626433832795028841971。", "3.1415926535897932384626433832795028841971。")]
+    [DataRow("三 点 1400、3點零五、0 点 00100、3 点 5 点 6", "3.1400、3.05、0.00100、3.5.6")]
+    [DataRow("3 点 15 分出发，下午 4 點 05 分到。", "3 点 15 分出发，下午 4 點 05 分到。")]
+    [DataRow("负 3 点 14 加 2 点 50", "-3.14 + 2.50")]
+    [DataRow("两千零三十元，一万一千人，十二亿三千四百五十六万七千八百九十", "2030 元，11000 人，1234567890")]
+    [DataRow("星期三一起去四川，三点五分出发。", "星期三一起去四川，3 点 5 分出发。")]
+    [DataRow("三心二意，七上八下，四面八方。", "三心二意，七上八下，四面八方。")]
+    [DataRow("代码`二零一七`和三十八", "代码 `二零一七` 和 38")]
+    public void ConvertsSpokenNumbers(string input, string expected)
+    {
+        Assert.AreEqual(expected, DictationText.Format(input, true, true));
+        Assert.AreEqual(expected, DictationText.Format(expected, true, true));
+    }
+
+    [TestMethod]
+    public void NumberConversionAndTypographyAreIndependent()
+    {
+        const string input = "有三十八棵树,用VoxInk";
+        Assert.AreEqual(input, DictationText.Format(input, false, false));
+        Assert.AreEqual("3.1400", DictationText.Format("3 点 1400", false, true));
+        Assert.AreEqual("3 点 1400", DictationText.Format("3 点 1400", true, false));
+        Assert.AreEqual("一加一等于 2。", DictationText.Format("一加一等于 2。", true, false));
+        Assert.AreEqual("1 + 1 = 2。", DictationText.Format("一加一等于 2。", false, true));
+        Assert.AreEqual("HK416。", DictationText.Format("HK4 幺 6。", false, true));
+        Assert.AreEqual("+8613812345678。", DictationText.Format("加 8613812345678。", false, true));
+        Assert.AreEqual("加 8613812345678。", DictationText.Format("加 8613812345678。", true, false));
+        Assert.AreEqual("HK4 幺 6。", DictationText.Format("HK4 幺 6。", true, false));
+        Assert.AreEqual("有38棵树,用VoxInk", DictationText.Format(input, false, true));
+        Assert.AreEqual("有三十八棵树，用 VoxInk", DictationText.Format(input, true, false));
+        Assert.AreEqual("有 38 棵树，用 VoxInk", DictationText.Format(input, true, true));
+    }
+
+    [TestMethod]
     public void OptionDefaultsAndPersistence()
     {
         var folder = Directory.CreateTempSubdirectory();
         try
         {
             var options = new AppOptions(folder.FullName);
+            Assert.IsFalse(options.ConvertNumbers);
+            options.ConvertNumbers = true;
             Assert.IsTrue(options.ChineseTypography);
             options.ChineseTypography = false;
             Assert.IsFalse(options.InTray);
             Assert.IsFalse(options.LoadModel);
             options.InTray = true;
             var reopened = new AppOptions(folder.FullName);
+            Assert.IsTrue(reopened.ConvertNumbers);
+            reopened.ConvertNumbers = false;
+            Assert.IsFalse(options.ConvertNumbers);
             Assert.IsFalse(reopened.ChineseTypography);
             reopened.ChineseTypography = true;
             Assert.IsTrue(options.ChineseTypography);

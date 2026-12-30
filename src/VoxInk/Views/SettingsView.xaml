@@ -33,9 +33,14 @@
         </Border>
         <TextBlock Text="{x:Bind loc:Strings.PostProcessing}" Style="{StaticResource BodyStrongTextBlockStyle}"/>
         <Border Style="{StaticResource SettingsCard}">
-            <CheckBox x:Name="spacing" IsChecked="True" Click="ChangeOption">
-                <TextBlock Text="{x:Bind loc:Strings.ChineseTypography}" TextWrapping="Wrap"/>
-            </CheckBox>
+            <StackPanel Spacing="4">
+                <CheckBox x:Name="spacing" IsChecked="True" Click="ChangeOption">
+                    <TextBlock Text="{x:Bind loc:Strings.ChineseTypography}" TextWrapping="Wrap"/>
+                </CheckBox>
+                <CheckBox x:Name="numbers" Click="ChangeOption">
+                    <TextBlock Text="{x:Bind loc:Strings.ConvertNumbers}" TextWrapping="Wrap"/>
+                </CheckBox>
+            </StackPanel>
         </Border>
         <TextBlock Text="{x:Bind loc:Strings.DictationShortcut}" Style="{StaticResource BodyStrongTextBlockStyle}"/>
         <Border Style="{StaticResource SettingsCard}">
