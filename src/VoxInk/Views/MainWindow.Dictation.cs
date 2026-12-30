@@ -32,10 +32,12 @@ public sealed partial class MainWindow
             transcribing = true; UpdateDictationHint();
             var text = await speech.Recognize(await recorder.Finish(), lifetime.Token);
             if (text.Length == 0) { Vm.Status = Strings.NoSpeech; return; }
-            text = DictationText.Format(text, settings.Options.ChineseTypography, settings.Options.ConvertNumbers);
-            Vm.Result = text; copy.IsEnabled = true; history.Visibility = Visibility.Visible; practice.Visibility = Visibility.Collapsed;
+            Vm.SetTranscript(text, settings.Options.ChineseTypography, settings.Options.ConvertNumbers);
+            copy.IsEnabled = true; history.Visibility = Visibility.Visible; practice.Visibility = Visibility.Collapsed;
+            rawView.ChangeView(null, 0, null, true);
+            transcriptView.ChangeView(null, 0, null, true);
             for (int i = 0; i < 20 && new[] { 16, 17, 18 }.Any(k => Desktop.GetAsyncKeyState(k) < 0); i++) await Task.Delay(30, lifetime.Token);
-            bool sent = target != handle && Desktop.Insert(target, text);
+            bool sent = target != handle && Desktop.Insert(target, Vm.Result);
             Vm.Status = sent ? Strings.Sent : Strings.CopyManually;
         }
         catch (Exception ex) { if (!exiting) Vm.Status = ex.Message; }

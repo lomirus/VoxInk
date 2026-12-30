@@ -232,7 +232,7 @@ public sealed partial class MainWindow : Window
     void CopyResult(object sender, RoutedEventArgs e)
     {
         var data = new DataPackage();
-        data.SetText(Vm.Result);
+        data.SetText((Button)sender == copyRaw ? Vm.RawResult : Vm.Result);
         Clipboard.SetContent(data);
         Vm.Status = Strings.Copied;
     }

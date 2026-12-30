@@ -20,7 +20,7 @@ public sealed partial class MainWindow
         if (readyPreview) { configured = true; editing = false; ShowStage(); manage.IsEnabled = true; start.IsEnabled = true; State("\uE73E", Strings.Ready, Strings.ReadyHint); IconButton(start, "\uE71A", Strings.Unload); Vm.Hint = string.Format(Strings.HoldHint, desktop.Binding.Label); }
         if (readyPreview && Environment.GetCommandLineArgs().Contains("--result"))
         {
-            Vm.Result = Strings.Sample;
+            Vm.SetTranscript(Strings.Sample, true, true);
             copy.IsEnabled = true; history.Visibility = Visibility.Visible; practice.Visibility = Visibility.Collapsed;
         }
         if (options) Navigate(true);
@@ -49,7 +49,7 @@ public sealed partial class MainWindow
                 var log = new List<string>();
                 foreach (int lines in new[] { 1, 2, 5, 6, 20, 1 })
                 {
-                    Vm.Result = string.Join("\n", Enumerable.Repeat(Strings.Sample, lines));
+                    Vm.SetTranscript(string.Join("\n", Enumerable.Repeat(Strings.Sample, lines)), true, true);
                     await Task.Delay(100);
                     var height = history.ActualHeight;
                     int changes = 0;
@@ -61,7 +61,9 @@ public sealed partial class MainWindow
                     foreach (var state in new[] { "MouseIndicator", "MouseIndicatorFull", "NoIndicator", "MouseIndicator", "NoIndicator" })
                     {
                         bool over = state != "NoIndicator";
-                        if (!VisualStateManager.GoToState(transcriptView, state, true) ||
+                        if (!VisualStateManager.GoToState(rawView, state, true) ||
+                            !VisualStateManager.GoToState(copyRaw, over ? "PointerOver" : "Normal", true) ||
+                            !VisualStateManager.GoToState(transcriptView, state, true) ||
                             !VisualStateManager.GoToState(copy, over ? "PointerOver" : "Normal", true))
                             Environment.ExitCode = 2;
                         await Task.Delay(90);
@@ -69,7 +71,7 @@ public sealed partial class MainWindow
                     history.SizeChanged -= OnSize;
                     bool overflow = transcriptView.ScrollableHeight > 0;
                     log.Add($"{lines} lines: height={height}, changes={changes}, scrollable={overflow}, scrollbar={transcriptView.ComputedVerticalScrollBarVisibility}");
-                    if (changes != 0 || (lines == 20 && !overflow) ||
+                    if (changes != 0 || (lines == 20 && (!overflow || rawView.ScrollableHeight <= 0)) ||
                         (!overflow && transcriptView.ComputedVerticalScrollBarVisibility != Visibility.Collapsed))
                         Environment.ExitCode = 2;
                 }

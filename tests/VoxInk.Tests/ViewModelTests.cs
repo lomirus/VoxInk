@@ -6,6 +6,18 @@ namespace VoxInk;
 public sealed class ViewModelTests
 {
     [TestMethod]
+    public void LatestTranscriptKeepsBothVersions()
+    {
+        var vm = new MainViewModel();
+        vm.SetTranscript("3 点 247。", true, true);
+        Assert.AreEqual("3 点 247。", vm.RawResult);
+        Assert.AreEqual("3.247。", vm.Result);
+        vm.SetTranscript("三十八棵树", false, false);
+        Assert.AreEqual("三十八棵树", vm.RawResult);
+        Assert.AreEqual(vm.RawResult, vm.Result);
+    }
+
+    [TestMethod]
     public void PauseAndResume()
     {
         var vm = new MainViewModel();

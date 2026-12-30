@@ -7,7 +7,16 @@ internal sealed partial class MainViewModel : ObservableObject
     [ObservableProperty] public partial string Heading { get; set; } = "";
     [ObservableProperty] public partial string Hint { get; set; } = "";
     [ObservableProperty] public partial string Status { get; set; } = "";
-    [ObservableProperty] public partial string Result { get; set; } = "";
+    [ObservableProperty] public partial string RawResult { get; private set; } = "";
+    [ObservableProperty] public partial string Result { get; private set; } = "";
+
+    public void SetTranscript(string raw, bool typography, bool convertNumbers)
+    {
+        var formatted = DictationText.Format(raw, typography, convertNumbers);
+        RawResult = raw;
+        Result = formatted;
+    }
+
     [ObservableProperty] public partial string ModelSize { get; set; } = "";
     [ObservableProperty] public partial string ModelDetail { get; set; } = "";
     [ObservableProperty] public partial string PrecisionDetail { get; set; } = "";

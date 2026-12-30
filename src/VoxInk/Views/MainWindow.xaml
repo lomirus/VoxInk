@@ -115,13 +115,19 @@
                     </StackPanel>
                     <Border Style="{StaticResource SettingsCard}" x:Name="history">
                         <StackPanel Spacing="8">
-                            <Grid ColumnDefinitions="*,Auto">
-                                <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center" Text="{x:Bind loc:Strings.LastDictation}"/>
-                                <Button Grid.Column="1" x:Name="copy" IsEnabled="False" Content="{x:Bind loc:Strings.Copy}" Click="CopyResult"/>
+                            <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="{x:Bind loc:Strings.LastDictation}"/>
+                            <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16" RowSpacing="10">
+                                <TextBlock Style="{StaticResource Detail}" Text="{x:Bind loc:Strings.BeforeProcessing}"/>
+                                <ScrollViewer Grid.Column="1" x:Name="rawView" MaxHeight="110" VerticalAlignment="Center" VerticalScrollBarVisibility="Auto">
+                                    <TextBlock TextWrapping="Wrap" Text="{x:Bind Vm.RawResult, Mode=OneWay}" IsTextSelectionEnabled="True"/>
+                                </ScrollViewer>
+                                <Button Grid.Column="2" x:Name="copyRaw" Content="{x:Bind loc:Strings.Copy}" AutomationProperties.Name="{x:Bind loc:Strings.CopyRaw}" Click="CopyResult"/>
+                                <TextBlock Grid.Row="1" Style="{StaticResource Detail}" Text="{x:Bind loc:Strings.AfterProcessing}"/>
+                                <ScrollViewer Grid.Row="1" Grid.Column="1" x:Name="transcriptView" MaxHeight="110" VerticalAlignment="Center" VerticalScrollBarVisibility="Auto">
+                                    <TextBlock TextWrapping="Wrap" Text="{x:Bind Vm.Result, Mode=OneWay}" IsTextSelectionEnabled="True"/>
+                                </ScrollViewer>
+                                <Button Grid.Row="1" Grid.Column="2" x:Name="copy" IsEnabled="False" Content="{x:Bind loc:Strings.Copy}" AutomationProperties.Name="{x:Bind loc:Strings.CopyProcessed}" Click="CopyResult"/>
                             </Grid>
-                            <ScrollViewer x:Name="transcriptView" MaxHeight="110" VerticalScrollBarVisibility="Auto">
-                                <TextBlock TextWrapping="Wrap" Text="{x:Bind Vm.Result, Mode=OneWay}" IsTextSelectionEnabled="True"/>
-                            </ScrollViewer>
                         </StackPanel>
                     </Border>
                 </StackPanel>
