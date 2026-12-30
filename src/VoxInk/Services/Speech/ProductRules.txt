@@ -1,0 +1,55 @@
+# Rules run in order within each section. Each line uses pattern => .NET replacement.
+# Names and models match whole identifiers, ignoring case. Units are case-sensitive.
+[Names]
+git\s*hub => GitHub
+git\s*lab => GitLab
+iphone => iPhone
+ipad => iPad
+mac\s*book(?:\s*(pro|air))? => MacBook $1
+apple\s*watch => Apple Watch
+air\s*pods(?:\s*(pro|max))? => AirPods $1
+java\s*script => JavaScript
+type\s*script => TypeScript
+chat\s*gpt => ChatGPT
+open\s*ai => OpenAI
+vox\s*ink => VoxInk
+you\s*tube => YouTube
+linkedin => LinkedIn
+samsung => Samsung
+nvidia => NVIDIA
+android => Android
+macos => macOS
+ios => iOS
+
+# Canonical spelling for captured parts, never applied to unrelated English words.
+[Parts]
+Pro Max Plus Mini Air Ultra Fold Flip Ti Super Laptop Galaxy Samsung GeForce NVIDIA AMD Ryzen Intel Core Windows Android iOS iPadOS macOS Astra X XL XT XTX X3D F K KF G H HX U S FE SE o
+
+[Models]
+i\s*phone\s*([0-9]{1,2})(?:\s*(pro|plus|mini|air|se))?(?:\s*(max))? => iPhone $1 $2 $3
+i\s*pad\s*(pro|air|mini)\s*([0-9]{1,2})? => iPad $1 $2
+mac\s*book\s*(pro|air)\s*m\s*([0-9]{1,2})\s*(pro|max|ultra)? => MacBook $1 M$2 $3
+(?:(samsung)\s*[,，]?\s*)?(?:(galaxy)\s*)?z\s*(fold|flip)\s*([0-9]{1,2}) => $1 $2 Z $3 $4
+(?:(samsung)\s*[,，]?\s*(galaxy)?|(galaxy))\s*s\s*([0-9]{1,2})\s*(ultra|plus|fe)? => $1 $2 $3 S$4 $5
+pixel\s*([0-9]{1,2})(?:\s*(pro))?(?:\s*(xl))? => Pixel $1 $2 $3
+(?:(nvidia)\s*)?(?:(geforce)\s*)?rtx\s*([0-9]{4})(?:\s*(ti))?(?:\s*(super|laptop))? => $1 $2 RTX $3 $4 $5
+gtx\s*([0-9]{3,4})\s*(ti)? => GTX $1 $2
+rx\s*([0-9]{4})\s*(xtx|xt)? => RX $1 $2
+(?:(amd)\s*)?ryzen\s*([3579])\s*([0-9]{4})\s*(x3d|xt|x|g|f|hx|h|u)? => $1 Ryzen $2 $3$4
+amd\s*([0-9]{4})\s*(x3d|xt|x|g|f|hx|h|u) => AMD $1$2
+(?:(intel)\s*)?(?:(core)\s*)?i([3579])\s*-?\s*([0-9]{4,5})\s*(kf|k|f|hx|h|u)? => $1 $2 i$3-$4$5
+
+# Dotted versions can resemble filenames. Protect actual paths and extensions.
+[Versions]
+gpt\s*-?\s*([0-9]+(?:\.[0-9]+)?)(o)?(?:\s*(astra|mini|pro))? => GPT-$1$2 $3
+(windows|android|ios|ipados|macos)\s*([0-9]{1,2}(?:\.[0-9]+){0,2})\s*(pro)? => $1 $2 $3
+qwen\s*([0-9]+(?:\.[0-9]+)?) => Qwen$1
+
+# Fixed identifiers use the number-conversion switch, even without typography.
+[Identifiers]
+ak\s*-?\s*47 => AK-47
+hk\s*416 => HK416
+
+[Units]
+([0-9])[ \u3000]*兆[ \u3000]*B(?![A-Za-z0-9_]) => $1 MB
+(?<![A-Za-z0-9_])([0-9]+(?:\.[0-9]+)?) *([kKMGTPE]?i?B|[kKMGT]?bps|[kKMGT]?B/s|[kMGT]?Hz|[mµμnck]?m[²³]?|[mkµμ]?g|[nmµμ]?s|min|h|[mk]?L|ml|km/h|m/s|[mkM]?W(?:h)?|[mk]?V|[mµμ]?A(?:h)?|dB|fps|px|dpi|°[CF]|℃|℉)(?![A-Za-z0-9_]) => $1 $2

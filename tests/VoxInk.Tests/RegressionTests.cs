@@ -11,7 +11,23 @@ public sealed class RegressionTests
 {
     [TestMethod]
     [DataRow("我用VoxInk听写", "我用 VoxInk 听写")]
+    [DataRow("iphone, mac book pro, chat gpt, open ai", "iPhone, MacBook Pro, ChatGPT, OpenAI")]
+    [DataRow("使用iphone17promax或iPhone 18 Pro，ipad air", "使用 iPhone 17 Pro Max 或 iPhone 18 Pro，iPad Air")]
+    [DataRow("macbookproM5max、AirPodspro、apple watch", "MacBook Pro M5 Max、AirPods Pro、Apple Watch")]
+    [DataRow("Samsung GalaxyZFlip9、samsung，z fold８、GalaxyS26Ultra", "Samsung Galaxy Z Flip 9、Samsung Z Fold 8、Galaxy S26 Ultra")]
+    [DataRow("NvidiaGeForceRTX5070ti、RTX5090、RX7900xtx", "NVIDIA GeForce RTX 5070 Ti、RTX 5090、RX 7900 XTX")]
+    [DataRow("AMD Ryzen9 9950X、ryzen 7 9800 x3d、AMD7500f、7500F", "AMD Ryzen 9 9950X、Ryzen 7 9800X3D、AMD 7500F、7500F")]
+    [DataRow("intel core i7 14700kf、Windows11Pro、Android16、ios18.2", "Intel Core i7-14700KF、Windows 11 Pro、Android 16、iOS 18.2")]
+    [DataRow("gpt7.1astra, GPT 6.3, qwen3.5, 87.6MB", "GPT-7.1 Astra, GPT-6.3, Qwen3.5, 87.6 MB")]
+    [DataRow("gpt4oMini、Pixel10proxl、RTX5080TiSuper、32GB", "GPT-4o Mini、Pixel 10 Pro XL、RTX 5080 Ti Super、32 GB")]
+    [DataRow("I phone my friend. We are linked in a group. Windows11(x)", "I phone my friend. We are linked in a group. Windows11(x)")]
+    [DataRow("pro max air fold, fooRTX5090, iphone17_case, RTX5090X, AB1234, 7500F", "pro max air fold, fooRTX5090, iphone17_case, RTX5090X, AB1234, 7500F")]
+    [DataRow("rtx5090.exe, gpt6.3.txt, https://example.org/iphone17, openai@example.org, `iphone17`", "rtx5090.exe, gpt6.3.txt, https://example.org/iphone17, openai@example.org, `iphone17`")]
     [DataRow("中A文B中", "中 A 文 B 中")]
+    [DataRow("GPT6.3Astra。Samsung，Z Fold8。", "GPT-6.3 Astra。Samsung Z Fold 8。")]
+    [DataRow("使用GPT6.3 Astra，Samsung，平板。", "使用 GPT-6.3 Astra，Samsung，平板。")]
+    [DataRow("试试GPT 6.3 Astra和Samsung,ZFold8吧", "试试 GPT-6.3 Astra 和 Samsung Z Fold 8 吧")]
+    [DataRow("GPT6.3Astra.txt、https://example.org/GPT6.3Astra、`Samsung，Z Fold8`", "GPT6.3Astra.txt、https://example.org/GPT6.3Astra、`Samsung，Z Fold8`")]
     [DataRow("测试Qwen3模型，今天12点", "测试 Qwen3 模型，今天 12 点")]
     [DataRow("中文 English  保留\nHello，世界！", "中文 English 保留\nHello，世界！")]
     [DataRow("下载３.５GB需要10Gbps带宽", "下载 3.5 GB 需要 10 Gbps 带宽")]
@@ -45,6 +61,8 @@ public sealed class RegressionTests
     [DataRow("AK四七、AK 四十七、AK-四七、AK-47", "AK-47、AK-47、AK-47、AK-47")]
     [DataRow("AK 47、AK47、ak 四七、AK470", "AK-47、AK-47、AK-47、AK470")]
     [DataRow("HK4 幺 6。", "HK416。")]
+    [DataRow("我用iPhone十七ProMax和RTX五零九零。", "我用 iPhone 17 Pro Max 和 RTX 5090。")]
+    [DataRow("Samsung，Z Fold八。Windows十一。GPT六点三Astra。", "Samsung Z Fold 8。Windows 11。GPT-6.3 Astra。")]
     [DataRow("文件有 87.6 兆 B 这么大。", "文件有 87.6 MB 这么大。")]
     [DataRow("三十几岁。十几个人。", "三十几岁。十几个人。")]
     [DataRow("30 几岁。10 几个人。", "三十几岁。十几个人。")]
@@ -103,11 +121,46 @@ public sealed class RegressionTests
     [DataRow("两千零三十元，一万一千人，十二亿三千四百五十六万七千八百九十", "2030 元，11000 人，1234567890")]
     [DataRow("星期三一起去四川，三点五分出发。", "星期三一起去四川，3:05 出发。")]
     [DataRow("三心二意，七上八下，四面八方。", "三心二意，七上八下，四面八方。")]
+    [DataRow("第 3 方。1 本正经。2 话不说。8 仙過海。GPT6.3Astra。Samsung，Z Fold8。",
+        "第三方。一本正经。二话不说。八仙過海。GPT-6.3 Astra。Samsung Z Fold 8。")]
+    [DataRow("第三方、一本正经、二话不说、八仙过海", "第三方、一本正经、二话不说、八仙过海")]
+    [DataRow("3 花聚顶。3 陽開泰。5 福临门。", "三花聚顶。三陽開泰。五福临门。")]
+    [DataRow("三花聚頂、三阳开泰、五福臨門、四季平安", "三花聚頂、三阳开泰、五福臨門、四季平安")]
+    [DataRow("祝你 1 帆风顺、２ 龙戏珠、6 六大顺、7 上 8 下、10 全 10 美！", "祝你一帆风顺、二龙戏珠、六六大顺、七上八下、十全十美！")]
+    [DataRow("他总是丢 3 落 4，做事 3 心 2 意。", "他总是丢三落四，做事三心二意。")]
+    [DataRow("这叫 1 举 2 得。1 点 1 滴，100 发 100 中。", "这叫一举两得。一点一滴，百发百中。")]
+    [DataRow("丢 3 落 4.5，版本V3花聚顶。", "丢 3 落 4.5，版本 V3 花聚顶。")]
+    [DataRow("十三个人、三十三天、五本书、13 花聚顶、3.5 福临门、三点半", "13 个人、33 天、5 本书、13 花聚顶、3.5 福临门、3:30")]
+    [DataRow("他 1 本正经地说，大家 2 话不说就走了。", "他一本正经地说，大家二话不说就走了。")]
+    [DataRow("第３方、１本正經、２話不說、８仙過海", "第三方、一本正經、二話不說、八仙過海")]
+    [DataRow("第三章有一本书，第二题有八个人。", "第 3 章有 1 本书，第 2 题有 8 个人。")]
     [DataRow("代码`二零一七`和三十八", "代码 `二零一七` 和 38")]
     public void ConvertsSpokenNumbers(string input, string expected)
     {
         Assert.AreEqual(expected, DictationText.Format(input, true, true));
         Assert.AreEqual(expected, DictationText.Format(expected, true, true));
+    }
+
+    [TestMethod]
+    public void NumericIdiomsRoundTrip()
+    {
+        using var reader = new StreamReader(typeof(ChineseNumbers).Assembly
+            .GetManifestResourceStream("VoxInk.NumericIdioms.txt")!);
+        while (reader.ReadLine() is { } line)
+        {
+            if (line.StartsWith('#')) continue;
+            foreach (var word in line.Split(' ', StringSplitOptions.RemoveEmptyEntries))
+            {
+                Assert.AreEqual(4, word.Length, word);
+                Assert.AreEqual(word, ChineseNumbers.Convert(word));
+                var spoken = string.Join(" ", word.Select(c =>
+                {
+                    int digit = "零一二三四五六七八九十".IndexOf(c);
+                    return digit >= 0 ? digit.ToString() : c.ToString();
+                }));
+                Assert.AreEqual(word, ChineseNumbers.Convert(spoken), spoken);
+            }
+        }
     }
 
     [TestMethod]
@@ -123,6 +176,8 @@ public sealed class RegressionTests
         Assert.AreEqual("一加一等于 2。", DictationText.Format("一加一等于 2。", true, false));
         Assert.AreEqual("1 + 1 = 2。", DictationText.Format("一加一等于 2。", false, true));
         Assert.AreEqual("HK416。", DictationText.Format("HK4 幺 6。", false, true));
+        Assert.AreEqual("iphone17promax", DictationText.Format("iphone17promax", false, false));
+        Assert.AreEqual("iPhone 17 Pro Max", DictationText.Format("iphone十七promax", false, true));
         Assert.AreEqual("+8613812345678。", DictationText.Format("加 8613812345678。", false, true));
         Assert.AreEqual("加 8613812345678。", DictationText.Format("加 8613812345678。", true, false));
         Assert.AreEqual("HK4 幺 6。", DictationText.Format("HK4 幺 6。", true, false));

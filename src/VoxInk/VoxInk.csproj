@@ -15,6 +15,8 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
   </PropertyGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Services\Speech\NumericIdioms.txt" LogicalName="VoxInk.NumericIdioms.txt" />
+    <EmbeddedResource Include="Services\Speech\ProductRules.txt" LogicalName="VoxInk.ProductRules.txt" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <Content Include="Assets\VoxInk.ico" Link="VoxInk.ico" TargetPath="VoxInk.ico" CopyToOutputDirectory="PreserveNewest"/>
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.4.0"/>

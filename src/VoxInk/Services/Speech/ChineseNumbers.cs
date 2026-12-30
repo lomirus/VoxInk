@@ -12,8 +12,8 @@ internal static partial class ChineseNumbers
         @"三[·・]?八(?:[国國][际際])?(?:[妇婦]女[节節]|[线線]|[节節])|七[·・]?七事[变變]|" +
         @"九[·・]?一八事[变變]|五四(?:青年[节節]|[运運][动動])|六一(?:儿童|兒童)?[节節]|" +
         @"(?:星期|周|週|礼拜|禮拜)[一二三四五六日天]|五一(?:劳动节|勞動節|假期)|" +
-        @"一心一意|一模一[样樣]|一五一十|三心二意|七上八下|乱七八糟|亂七八糟|四面八方|" +
-        @"五[颜顏]六色|五花八[门門]|七嘴八舌|九牛一毛|十全十美|千方百[计計]|(?<![一二三四五六七八九十百千])[万萬]一|" +
+        @"第[ \u3000]*[三3３][ \u3000]*方(?![程案向法式])|" +
+        @"(?<![一二三四五六七八九十百千])[万萬]一|" +
         @"三[国國]|三[亚亞]|四[川季]|五[官金]|[两兩]岸|[两兩]者|一[时時]半[会會]|" +
         @"一[点點][点點]|十一[国國][庆慶][节節]?|五一[节節]|八一建[军軍][节節]|" +
         @"幺蛾子|幺[儿兒妹弟女叔舅]|老幺|十分(?=[好高重要美有清感喜满滿非认認困])|百分之|[千萬万]分之)");
@@ -27,21 +27,17 @@ internal static partial class ChineseNumbers
     // Replace only the separator so that precision and trailing zeros survive.
     static readonly Regex DecimalPoint = new(
         @"(?<=[0-9０-９])[ \u3000]*[点點][ \u3000]*(?=[0-9０-９])(?![0-9０-９]+[ \u3000]*分)");
-    static readonly Regex Hk416 = new(@"(?<![A-Za-z0-9_])HK[ \u3000]*416(?![0-9])",
-        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
     const string Integer = "[零〇一二两兩三四五六七八九十百千万萬亿億]+";
     static readonly Regex Number = new(
         @"(?<value>" + Integer +
         @"(?:[点點]" + Integer + @")*)(?<suffix> +[A-Z](?![A-Za-z]))?");
-    static readonly Regex Ak47 = new(@"(?<![A-Za-z0-9_])AK *(?:- *)?47(?![A-Za-z0-9_])",
-        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
     // Only interpret 加 as a calling prefix at a phrase boundary or after a phone label.
     static readonly Regex MobilePrefix = new(
         @"(?<lead>(?:^|[，。！？：；、,;:「“（(]|(?:电话|電話|手机|手機|号码|號碼|拨打|撥打)是?)[ \u3000]*)" +
         @"(?:加号|加號|加|\+|＋)[ \u3000]*(?<number>[8８八][ \u3000]*[6６六][ \u3000]*[1１一幺]" +
         @"[ \u3000]*[3-9３-９三四五六七八九](?:[ \u3000]*" + SpokenDigit + @"){9})(?!" + SpokenDigit + ")");
 
-    public static string Convert(string text)
+    static string ConvertNumbers(string text)
     {
         text = ClockTime.Replace(text, m => FormatTime(text, m));
         text = MobilePrefix.Replace(text, m => m.Groups["lead"].Value + "+" + ReadDigits(m.Groups["number"].Value));
@@ -53,6 +49,10 @@ internal static partial class ChineseNumbers
         text = Regex.Replace(text, @"(?<=[十百千万萬亿億])[ \u3000]+(?=[几幾](?!乎|率|何))", "");
         text = Regex.Replace(text, @"(?<=[\u4e00-\u9fff])[ \u3000]+(?=[二三四五六七八九]?十[几幾](?!乎|率|何))", "");
         var segments = Fixed.Split(text);
+        // ASR may already have turned the numeral in a fixed phrase into a digit.
+        for (int i = 1; i < segments.Length; i += 2)
+            segments[i] = Regex.Replace(segments[i], @"[ \u3000]|[0-9０-９]", m =>
+                char.IsDigit(m.Value[0]) ? Digits[(int)char.GetNumericValue(m.Value[0])].ToString() : "");
         for (int i = 0; i < segments.Length; i += 2)
         {
             // ASR may split one identifier across Arabic digits and spoken digits.
@@ -62,7 +62,7 @@ internal static partial class ChineseNumbers
             segment = DecimalPoint.Replace(segment, ".");
             segments[i] = SpokenMath.Format(segment);
         }
-        return Hk416.Replace(Ak47.Replace(string.Concat(segments), "AK-47"), "HK416");
+        return string.Concat(segments);
     }
 
     static string JoinDigits(string text, Match match)

@@ -7,16 +7,6 @@ internal static class DictationText
     const string Han = @"[\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]";
     const string Western = @"[A-Za-z0-9\uE000]";
     const string Punctuation = "[，。！？；：、（）【】《》「」『』“”‘’…—]";
-    const string Units = @"(?:[kKMGTPE]?i?B|[kKMGT]?bps|[kKMGT]?B/s|[kMGT]?Hz|" +
-        @"[mµμnck]?m[²³]?|[mkµμ]?g|[nmµμ]?s|min|h|[mk]?L|ml|km/h|m/s|" +
-        @"[mkM]?W(?:h)?|[mk]?V|[mµμ]?A(?:h)?|dB|fps|px|dpi|°[CF]|℃|℉)";
-    static readonly Dictionary<string, string> Names = new(StringComparer.OrdinalIgnoreCase)
-    {
-        ["github"] = "GitHub", ["gitlab"] = "GitLab", ["iphone"] = "iPhone",
-        ["ipad"] = "iPad", ["macbook"] = "MacBook", ["javascript"] = "JavaScript",
-        ["typescript"] = "TypeScript", ["chatgpt"] = "ChatGPT", ["openai"] = "OpenAI",
-        ["voxink"] = "VoxInk", ["youtube"] = "YouTube", ["linkedin"] = "LinkedIn"
-    };
 
     // Mask literal spans before changing punctuation or casing. Include the sentinel
     // itself so that user input cannot interfere with restoration.
@@ -24,8 +14,10 @@ internal static class DictationText
         @"\uE000|`[^`\r\n]+`|\[[^\]\r\n]+\]\([^\s)]+\)|" +
         @"(?:https?://|www\.)[!-~]+(?<![.,;:!?])|[A-Za-z]:\\[!-~]+|" +
         @"(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|" +
+        @"(?<![A-Za-z0-9_])[A-Za-z_][A-Za-z0-9_]*\([A-Za-z0-9_, ]*\)|" +
+        "(?<product>" + ProductFormatter.VersionPattern + ")|" +
         @"(?<![A-Za-z0-9_.])[A-Za-z_][A-Za-z0-9_-]*(?:\.[A-Za-z0-9_-]+)+(?:/[!-~]*[A-Za-z0-9/])?|" +
-        @"(?<![A-Za-z0-9_])[A-Za-z_][A-Za-z0-9_]*\([A-Za-z0-9_, ]*\)|C\+\+|C#|\.NET(?![A-Za-z0-9_])",
+        @"C\+\+|C#|\.NET(?![A-Za-z0-9_])",
         RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
     public static string Format(string text, bool typography = true, bool convertNumbers = false)
@@ -40,22 +32,28 @@ internal static class DictationText
     static string FormatLine(string line, bool typography, bool convertNumbers)
     {
         var saved = new Queue<string>();
-        string s = Literal.Replace(line, m => { saved.Enqueue(m.Value); return "\uE000"; });
+        string s = Literal.Replace(line, m =>
+        {
+            if (m.Groups["product"].Success) return m.Value;
+            saved.Enqueue(m.Value);
+            return "\uE000";
+        });
         if (convertNumbers) s = ChineseNumbers.Convert(s);
+        if (typography)
+        {
+            s = Regex.Replace(s, "[０-９]", m => ((char)(m.Value[0] - '０' + '0')).ToString());
+            s = Regex.Replace(s, @"(?<=\d)．(?=\d)", ".");
+        }
+        s = ProductFormatter.Format(s, typography, convertNumbers);
         if (typography) s = ApplyTypography(s);
         return Regex.Replace(s, "\uE000", _ => saved.Dequeue());
     }
 
     static string ApplyTypography(string s)
     {
-        s = Regex.Replace(s, "[０-９]", m => ((char)(m.Value[0] - '０' + '0')).ToString());
-        s = Regex.Replace(s, @"(?<=\d)．(?=\d)", ".");
-        s = Regex.Replace(s, @"(?<=[0-9])[ \u3000]*兆[ \u3000]*B(?![A-Za-z0-9_])", " MB");
         s = Regex.Replace(s, @"(?<=\d)[ \u3000]*[％%°‰]", m => m.Value[^1] == '％' ? "%" : m.Value[^1].ToString());
-        s = Regex.Replace(s, @"(?<![A-Za-z0-9_])([0-9]+(?:\.[0-9]+)?) *(" + Units + @")(?![A-Za-z0-9_])", "$1 $2");
         if (Regex.IsMatch(s, Han))
         {
-            s = Regex.Replace(s, @"[A-Za-z0-9_]+", m => Names.GetValueOrDefault(m.Value, m.Value));
             s = ChinesePunctuation(s);
             s = Regex.Replace(s, "(?<=" + Han + @")[ \u3000]*(?=" + Western + @"|[+-]\d)", " ");
             s = Regex.Replace(s, @"(?<=[A-Za-z0-9\uE000%°‰℃℉" + SpokenMath.Raised + @"])[ \u3000]*(?=" + Han + ")", " ");
