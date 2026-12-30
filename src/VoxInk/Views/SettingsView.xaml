@@ -25,11 +25,17 @@
         <TextBlock Text="{x:Bind loc:Strings.Startup}" Style="{StaticResource BodyStrongTextBlockStyle}"/>
         <Border Style="{StaticResource SettingsCard}">
             <StackPanel Spacing="4">
-                <CheckBox x:Name="login" Content="{x:Bind loc:Strings.AtLogin}" Click="ChangeStartup"/>
-                <CheckBox x:Name="tray" Content="{x:Bind loc:Strings.StartInTray}" Click="ChangeStartup"/>
-                <CheckBox x:Name="autoLoad" Content="{x:Bind loc:Strings.AutoLoadModel}" Click="ChangeStartup"/>
-                <TextBlock x:Name="startupError" Style="{StaticResource Detail}" Visibility="Collapsed"/>
+                <CheckBox x:Name="login" Content="{x:Bind loc:Strings.AtLogin}" Click="ChangeOption"/>
+                <CheckBox x:Name="tray" Content="{x:Bind loc:Strings.StartInTray}" Click="ChangeOption"/>
+                <CheckBox x:Name="autoLoad" Content="{x:Bind loc:Strings.AutoLoadModel}" Click="ChangeOption"/>
+                <TextBlock x:Name="optionError" Style="{StaticResource Detail}" Visibility="Collapsed"/>
             </StackPanel>
+        </Border>
+        <TextBlock Text="{x:Bind loc:Strings.PostProcessing}" Style="{StaticResource BodyStrongTextBlockStyle}"/>
+        <Border Style="{StaticResource SettingsCard}">
+            <CheckBox x:Name="spacing" IsChecked="True" Click="ChangeOption">
+                <TextBlock Text="{x:Bind loc:Strings.ChineseTypography}" TextWrapping="Wrap"/>
+            </CheckBox>
         </Border>
         <TextBlock Text="{x:Bind loc:Strings.DictationShortcut}" Style="{StaticResource BodyStrongTextBlockStyle}"/>
         <Border Style="{StaticResource SettingsCard}">

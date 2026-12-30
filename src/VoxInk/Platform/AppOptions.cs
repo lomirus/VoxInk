@@ -2,7 +2,7 @@ using Microsoft.Win32;
 
 namespace VoxInk;
 
-internal sealed class StartupOptions(string folder)
+internal sealed class AppOptions(string folder)
 {
     const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
     static string Command => $"\"{Environment.ProcessPath}\"";
@@ -30,6 +30,11 @@ internal sealed class StartupOptions(string folder)
     {
         get => File.Exists(Path.Combine(folder, "auto-load-model"));
         set => SetFlag("auto-load-model", value);
+    }
+    public bool ChineseTypography
+    {
+        get => !File.Exists(Path.Combine(folder, "disable-chinese-typography"));
+        set => SetFlag("disable-chinese-typography", !value);
     }
     void SetFlag(string name, bool enabled)
     {

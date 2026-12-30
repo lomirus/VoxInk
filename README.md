@@ -11,6 +11,12 @@ Run `dist\VoxInk.exe` with the rest of the `dist` folder intact.
 
 Settings → Startup offers three independent options, all off by default. You can start VoxInk at Windows sign-in, start in the system tray, and automatically load the last successfully used model. Automatic loading uses local files only and skips pending model changes or paused downloads. Disable sign-in startup before moving or deleting the app folder, then enable it again from the new location if needed.
 
+## Chinese typography
+
+Settings → Post-processing enables automatic formatting by default. It applies the mechanical rules in the [Chinese Copywriting Guidelines](https://github.com/sparanoid/chinese-copywriting-guidelines) to new transcripts before display, copying and insertion. For example, `下载３GB，完成50 %了!` becomes `下载 3 GB，完成 50% 了！`.
+
+VoxInk recognizes common units, punctuation and a small list of product names. It tries to preserve links, email addresses and code. It does not infer the meaning of abbreviations. Turn formatting off when literal transcription is important.
+
 ## Models and downloads
 
 Models and GPU runtimes are downloaded separately. The default model is 1.7B Q8_0.

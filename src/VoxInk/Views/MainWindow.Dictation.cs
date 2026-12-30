@@ -32,6 +32,7 @@ public sealed partial class MainWindow
             transcribing = true; UpdateDictationHint();
             var text = await speech.Recognize(await recorder.Finish(), lifetime.Token);
             if (text.Length == 0) { Vm.Status = Strings.NoSpeech; return; }
+            if (settings.Options.ChineseTypography) text = DictationText.Format(text);
             Vm.Result = text; copy.IsEnabled = true; history.Visibility = Visibility.Visible; practice.Visibility = Visibility.Collapsed;
             for (int i = 0; i < 20 && new[] { 16, 17, 18 }.Any(k => Desktop.GetAsyncKeyState(k) < 0); i++) await Task.Delay(30, lifetime.Token);
             bool sent = target != handle && Desktop.Insert(target, text);

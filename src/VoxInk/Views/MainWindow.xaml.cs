@@ -61,9 +61,9 @@ public sealed partial class MainWindow : Window
         var area = Microsoft.UI.Windowing.DisplayArea.GetFromWindowId(AppWindow.Id, Microsoft.UI.Windowing.DisplayAreaFallback.Primary).WorkArea;
         int w = Math.Min(area.Width, (int)(800 * scale)), h = Math.Min(area.Height, (int)(738 * scale));
         AppWindow.MoveAndResize(new(area.X + (area.Width - w) / 2, area.Y + (area.Height - h) / 2, w, h));
-        if (smoke || !desktop.Tray || !settings.Startup.InTray) Activate();
+        if (smoke || !desktop.Tray || !settings.Options.InTray) Activate();
         if (smoke) RunPreview();
-        else if (settings.Startup.LoadModel && configured && !editing && !Vm.Paused)
+        else if (settings.Options.LoadModel && configured && !editing && !Vm.Paused)
             LoadOnStartup();
     }
 

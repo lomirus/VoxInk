@@ -10,16 +10,49 @@ namespace VoxInk;
 public sealed class RegressionTests
 {
     [TestMethod]
-    public void StartupFlagsDefaultOffAndPersistIndependently()
+    [DataRow("我用VoxInk听写", "我用 VoxInk 听写")]
+    [DataRow("中A文B中", "中 A 文 B 中")]
+    [DataRow("测试Qwen3模型，今天12点", "测试 Qwen3 模型，今天 12 点")]
+    [DataRow("中文 English  保留\nHello，世界！", "中文 English 保留\nHello，世界！")]
+    [DataRow("下载３.５GB需要10Gbps带宽", "下载 3.5 GB 需要 10 Gbps 带宽")]
+    [DataRow("共5000元，增幅15 %左右，角度90 °以上", "共 5000 元，增幅 15% 左右，角度 90° 以上")]
+    [DataRow("温度-10℃，重20kg，时间12:30。", "温度 -10 ℃，重 20 kg，时间 12:30。")]
+    [DataRow("你好 , 今天 (周一) 好吗??!!?!", "你好，今天（周一）好吗？！")]
+    [DataRow("试用github和豆瓣FM吧!", "试用 GitHub 和豆瓣FM 吧！")]
+    [DataRow("我说 \"你好\" 。", "我说“你好”。")]
+    [DataRow("他说「Stay hungry, stay foolish.」", "他说「Stay hungry, stay foolish.」")]
+    [DataRow("请看https://github.com/a?x=1&b=2和a@b.com。", "请看 https://github.com/a?x=1&b=2 和 a@b.com。")]
+    [DataRow("运行`x=3GB`和foo(x)，写C++代码", "运行 `x=3GB` 和 foo(x)，写 C++ 代码")]
+    [DataRow("今天1点\r\n```\n中文2个\n```\nA和B", "今天 1 点\r\n```\n中文2个\n```\nA 和 B")]
+    [DataRow("版本v1.2.3可用，电脑有20TB。", "版本 v1.2.3 可用，电脑有 20 TB。")]
+    [DataRow("Hello, world! It's 10:30.", "Hello, world! It's 10:30.")]
+    [DataRow("她说「Hello，world！」", "她说「Hello, world!」")]
+    [DataRow("用.NET和C#开发", "用 .NET 和 C# 开发")]
+    [DataRow("增长１２．５ ％，只有1.5kg重", "增长 12.5%，只有 1.5 kg 重")]
+    [DataRow("支持[链接](https://example.org)和D:\\data\\file.txt。", "支持 [链接](https://example.org) 和 D:\\data\\file.txt。")]
+    [DataRow("请用GitHub登录，别改github_user。", "请用 GitHub 登录，别改 github_user。")]
+    public void FormatsDictation(string input, string expected)
+    {
+        Assert.AreEqual(expected, DictationText.Format(input));
+        Assert.AreEqual(expected, DictationText.Format(expected));
+    }
+
+    [TestMethod]
+    public void OptionDefaultsAndPersistence()
     {
         var folder = Directory.CreateTempSubdirectory();
         try
         {
-            var options = new StartupOptions(folder.FullName);
+            var options = new AppOptions(folder.FullName);
+            Assert.IsTrue(options.ChineseTypography);
+            options.ChineseTypography = false;
             Assert.IsFalse(options.InTray);
             Assert.IsFalse(options.LoadModel);
             options.InTray = true;
-            var reopened = new StartupOptions(folder.FullName);
+            var reopened = new AppOptions(folder.FullName);
+            Assert.IsFalse(reopened.ChineseTypography);
+            reopened.ChineseTypography = true;
+            Assert.IsTrue(options.ChineseTypography);
             Assert.IsTrue(reopened.InTray);
             Assert.IsFalse(reopened.LoadModel);
             reopened.LoadModel = true;

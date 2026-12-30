@@ -6,7 +6,7 @@ namespace VoxInk;
 public sealed partial class SettingsView : UserControl
 {
     internal SettingsViewModel Vm { get; } = new();
-    internal StartupOptions Startup { get; } = new(Assets.Root);
+    internal AppOptions Options { get; } = new(Assets.Root);
     internal Button BackButton => backButton;
     internal event Action? BackRequested;
     internal event Action? ExitRequested;
@@ -19,38 +19,40 @@ public sealed partial class SettingsView : UserControl
         language.SelectedIndex = (int)DisplayLanguage.Choice;
         language.SelectionChanged += ChangeLanguage;
         if (Environment.GetCommandLineArgs().Contains("--smoke")) return;
-        tray.IsChecked = Startup.InTray;
-        autoLoad.IsChecked = Startup.LoadModel;
-        try { login.IsChecked = Startup.AtLogin; }
+        spacing.IsChecked = Options.ChineseTypography;
+        tray.IsChecked = Options.InTray;
+        autoLoad.IsChecked = Options.LoadModel;
+        try { login.IsChecked = Options.AtLogin; }
         catch (Exception ex)
         {
             login.IsEnabled = false;
-            ShowStartupError(ex);
+            ShowOptionError(ex);
         }
     }
 
-    void ShowStartupError(Exception ex)
+    void ShowOptionError(Exception ex)
     {
-        startupError.Text = ex.Message;
-        startupError.Visibility = Visibility.Visible;
+        optionError.Text = ex.Message;
+        optionError.Visibility = Visibility.Visible;
     }
 
-    void ChangeStartup(object sender, RoutedEventArgs e)
+    void ChangeOption(object sender, RoutedEventArgs e)
     {
         if (Environment.GetCommandLineArgs().Contains("--smoke")) return;
         var box = (CheckBox)sender;
         bool enabled = box.IsChecked == true;
         try
         {
-            if (box == login) Startup.AtLogin = enabled;
-            else if (box == tray) Startup.InTray = enabled;
-            else Startup.LoadModel = enabled;
-            if (login.IsEnabled) startupError.Visibility = Visibility.Collapsed;
+            if (box == login) Options.AtLogin = enabled;
+            else if (box == tray) Options.InTray = enabled;
+            else if (box == autoLoad) Options.LoadModel = enabled;
+            else Options.ChineseTypography = enabled;
+            if (login.IsEnabled) optionError.Visibility = Visibility.Collapsed;
         }
         catch (Exception ex)
         {
             box.IsChecked = !enabled;
-            ShowStartupError(ex);
+            ShowOptionError(ex);
         }
     }
 

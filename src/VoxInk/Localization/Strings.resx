@@ -163,4 +163,6 @@ Runtime from gh-proxy.com (third party)</value></data>
   <data name="AtLogin" xml:space="preserve"><value>Start when I sign in to Windows</value></data>
   <data name="StartInTray" xml:space="preserve"><value>Start in the system tray</value></data>
   <data name="AutoLoadModel" xml:space="preserve"><value>Load the last used model on startup</value></data>
+  <data name="PostProcessing" xml:space="preserve"><value>Post-processing</value></data>
+  <data name="ChineseTypography" xml:space="preserve"><value>Format Chinese text, units and punctuation</value></data>
 </root>
