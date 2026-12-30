@@ -8,6 +8,20 @@ internal static class DictationText
     const string Western = @"[A-Za-z0-9\uE000]";
     const string Punctuation = "[，。！？；：、（）【】《》「」『』“”‘’…—]";
 
+    // A pause alone is ambiguous. Require a familiar extension unless the speaker says "dot".
+    const string Extensions =
+        "txt md markdown rst csv tsv log pdf doc docx xls xlsx ppt pptx rtf " +
+        "json jsonl xml yaml yml toml ini cfg conf env sql db sqlite " +
+        "html htm css scss js jsx ts tsx vue py java cpp hpp cs csproj sln slnx xaml rs php rb sh bat cmd ps1 " +
+        "jpg jpeg png gif webp svg ico bmp wav mp3 mp4 mov avi mkv zip rar tar gz 7z exe dll msi bin";
+    static readonly string ExtensionPattern = string.Join('|', Extensions.Split(' ')
+        .Select(ext => string.Join(@"[ \t]*", ext.ToCharArray())));
+    static readonly string FilePattern =
+        @"(?<![A-Za-z0-9_./\\-])(?<stem>read[ \t]+me|[A-Za-z_][A-Za-z0-9_-]*)" +
+        @"[ \t]*(?:(?:[.。．][ \t]*)?(?<spoken>(?<![A-Za-z0-9_])dot[ \t]+|[点點])|[.。．])[ \t]*" +
+        "(?<ext>" + ExtensionPattern + @"|(?(spoken)[A-Za-z][A-Za-z0-9]{1,15}|(?!)))" +
+        @"(?![A-Za-z0-9_/\\-]|\.[A-Za-z0-9_])";
+
     // Mask literal spans before changing punctuation or casing. Include the sentinel
     // itself so that user input cannot interfere with restoration.
     static readonly Regex Literal = new(
@@ -16,6 +30,7 @@ internal static class DictationText
         @"(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|" +
         @"(?<![A-Za-z0-9_])[A-Za-z_][A-Za-z0-9_]*\([A-Za-z0-9_, ]*\)|" +
         "(?<product>" + ProductFormatter.VersionPattern + ")|" +
+        FilePattern + "|" +
         @"(?<![A-Za-z0-9_.])[A-Za-z_][A-Za-z0-9_-]*(?:\.[A-Za-z0-9_-]+)+(?:/[!-~]*[A-Za-z0-9/])?|" +
         @"C\+\+|C#|\.NET(?![A-Za-z0-9_])",
         RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
@@ -35,7 +50,10 @@ internal static class DictationText
         string s = Literal.Replace(line, m =>
         {
             if (m.Groups["product"].Success) return m.Value;
-            saved.Enqueue(m.Value);
+            string literal = m.Value;
+            if (typography && m.Groups["stem"].Success)
+                literal = FormatFileName(m);
+            saved.Enqueue(literal);
             return "\uE000";
         });
         if (convertNumbers) s = ChineseNumbers.Convert(s);
@@ -47,6 +65,18 @@ internal static class DictationText
         s = ProductFormatter.Format(s, typography, convertNumbers);
         if (typography) s = ApplyTypography(s);
         return Regex.Replace(s, "\uE000", _ => saved.Dequeue());
+    }
+
+    static string FormatFileName(Match match)
+    {
+        string stem = match.Groups["stem"].Value;
+        string extension = Regex.Replace(match.Groups["ext"].Value, @"[ \t]", "").ToLowerInvariant();
+        string name = Regex.Replace(stem, @"[ \t]", "").ToUpperInvariant();
+        if (name is "AGENTS" or "README" or "LICENSE" or "CHANGELOG" or "CONTRIBUTING")
+            return $"{name}.{extension}";
+        // Preserve case-sensitive filenames that were already written as a single token.
+        return match.Value == stem + "." + match.Groups["ext"].Value && !match.Value.Any(char.IsWhiteSpace)
+            ? match.Value : $"{stem}.{extension}";
     }
 
     static string ApplyTypography(string s)
