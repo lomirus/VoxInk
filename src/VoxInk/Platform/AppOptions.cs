@@ -28,8 +28,8 @@ internal sealed class AppOptions(string folder)
     }
     public bool LoadModel
     {
-        get => File.Exists(Path.Combine(folder, "auto-load-model"));
-        set => SetFlag("auto-load-model", value);
+        get => !File.Exists(Path.Combine(folder, "disable-auto-load-model"));
+        set => SetFlag("disable-auto-load-model", !value);
     }
     public bool ChineseTypography
     {
@@ -38,8 +38,8 @@ internal sealed class AppOptions(string folder)
     }
     public bool ConvertNumbers
     {
-        get => File.Exists(Path.Combine(folder, "convert-chinese-numbers"));
-        set => SetFlag("convert-chinese-numbers", value);
+        get => !File.Exists(Path.Combine(folder, "disable-convert-chinese-numbers"));
+        set => SetFlag("disable-convert-chinese-numbers", !value);
     }
     void SetFlag(string name, bool enabled)
     {

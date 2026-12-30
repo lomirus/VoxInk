@@ -138,17 +138,18 @@ public sealed class RegressionTests
         try
         {
             var options = new AppOptions(folder.FullName);
-            Assert.IsFalse(options.ConvertNumbers);
-            options.ConvertNumbers = true;
+            Assert.IsTrue(options.ConvertNumbers);
+            options.ConvertNumbers = false;
             Assert.IsTrue(options.ChineseTypography);
             options.ChineseTypography = false;
             Assert.IsFalse(options.InTray);
-            Assert.IsFalse(options.LoadModel);
+            Assert.IsTrue(options.LoadModel);
+            options.LoadModel = false;
             options.InTray = true;
             var reopened = new AppOptions(folder.FullName);
-            Assert.IsTrue(reopened.ConvertNumbers);
-            reopened.ConvertNumbers = false;
-            Assert.IsFalse(options.ConvertNumbers);
+            Assert.IsFalse(reopened.ConvertNumbers);
+            reopened.ConvertNumbers = true;
+            Assert.IsTrue(options.ConvertNumbers);
             Assert.IsFalse(reopened.ChineseTypography);
             reopened.ChineseTypography = true;
             Assert.IsTrue(options.ChineseTypography);
