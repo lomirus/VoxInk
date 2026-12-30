@@ -94,6 +94,9 @@ public sealed partial class MainWindow
     ContentDialog DownloadDialog(DownloadPlan plan) =>
         new DownloadConfirmation(files.Selected.Label, plan) { XamlRoot = Content.XamlRoot };
     async void Prepare(object sender, RoutedEventArgs e)
+        => await PrepareModel(automatic: false);
+
+    async Task PrepareModel(bool automatic)
     {
         if (selecting) return;
         if (preparing != null) { start.IsEnabled = false; preparing.Cancel(); return; }
@@ -103,6 +106,7 @@ public sealed partial class MainWindow
         try
         {
             plan = files.Plan(cuda, source.SelectedIndex == 0);
+            if (automatic && plan.Total > 0) return;
             if (files.Imports.Get(files.Selected) != null && !files.Models.All(a => File.Exists(Path.Combine(files.ModelFolder(files.Selected), a.Name))))
             {
                 editing = configured; ShowStage(); Idle();
@@ -129,12 +133,21 @@ public sealed partial class MainWindow
         });
         try
         {
-            await session.PrepareAsync(cuda, plan, report, op.Token);
+            if (automatic)
+            {
+                cancel.Visibility = Visibility.Collapsed;
+                IconButton(start, "\uE711", Strings.CancelLoading);
+                State("\uE72C", Strings.Verifying, Strings.VerifyLocal);
+                bar.IsIndeterminate = true;
+                await LocalModels.Verify(files.Selected, files.ModelFolder(files.Selected), op.Token);
+                op.Token.ThrowIfCancellationRequested();
+            }
+            else await session.PrepareAsync(cuda, plan, report, op.Token);
             loading = true; cancel.Visibility = Visibility.Collapsed; IconButton(start, "\uE711", Strings.CancelLoading); State("\uE72C", Strings.Loading, Strings.LoadingModel); bar.IsIndeterminate = true;
             await speech.Start(files, cuda, op.Token);
             desktop.Enable(true);
             if (!desktop.Registered) throw new IOException(string.Format(Strings.ShortcutUnavailable, desktop.Binding.Label));
-            session.Commit(cuda);
+            if (!automatic) session.Commit(cuda);
             active = files.Selected;
             configured = true; editing = false; ShowStage();
             IconButton(start, "\uE71A", Strings.Unload); State("\uE73E", Strings.Ready, Strings.ReadyHint);
@@ -144,7 +157,7 @@ public sealed partial class MainWindow
             if (exiting) return;
             if (loading && !op.IsCancellationRequested) engineFailed = true;
             Reset();
-            if (op.IsCancellationRequested && !loading)
+            if (op.IsCancellationRequested && !loading && !automatic)
             {
                 session.RememberPause(cuda, plan.Mirror);
                 Idle(true);

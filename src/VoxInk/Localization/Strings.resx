@@ -159,4 +159,8 @@ Runtime from gh-proxy.com (third party)</value></data>
   <data name="Verifying" xml:space="preserve"><value>Verifying</value></data>
   <data name="VerifyLocal" xml:space="preserve"><value>Verifying local model</value></data>
   <data name="WaitForDictation" xml:space="preserve"><value>Wait until dictation finishes before changing the shortcut.</value></data>
+  <data name="Startup" xml:space="preserve"><value>Startup</value></data>
+  <data name="AtLogin" xml:space="preserve"><value>Start when I sign in to Windows</value></data>
+  <data name="StartInTray" xml:space="preserve"><value>Start in the system tray</value></data>
+  <data name="AutoLoadModel" xml:space="preserve"><value>Load the last used model on startup</value></data>
 </root>

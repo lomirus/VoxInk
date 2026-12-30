@@ -9,6 +9,8 @@ Local push-to-talk dictation for Windows 11 24H2 or later (x64), powered by Qwen
 
 Run `dist\VoxInk.exe` with the rest of the `dist` folder intact.
 
+Settings → Startup offers three independent options, all off by default. You can start VoxInk at Windows sign-in, start in the system tray, and automatically load the last successfully used model. Automatic loading uses local files only and skips pending model changes or paused downloads. Disable sign-in startup before moving or deleting the app folder, then enable it again from the new location if needed.
+
 ## Models and downloads
 
 Models and GPU runtimes are downloaded separately. The default model is 1.7B Q8_0.

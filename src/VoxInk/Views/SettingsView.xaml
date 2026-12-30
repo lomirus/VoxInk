@@ -22,6 +22,15 @@
                 </ComboBox>
             </Grid>
         </Border>
+        <TextBlock Text="{x:Bind loc:Strings.Startup}" Style="{StaticResource BodyStrongTextBlockStyle}"/>
+        <Border Style="{StaticResource SettingsCard}">
+            <StackPanel Spacing="4">
+                <CheckBox x:Name="login" Content="{x:Bind loc:Strings.AtLogin}" Click="ChangeStartup"/>
+                <CheckBox x:Name="tray" Content="{x:Bind loc:Strings.StartInTray}" Click="ChangeStartup"/>
+                <CheckBox x:Name="autoLoad" Content="{x:Bind loc:Strings.AutoLoadModel}" Click="ChangeStartup"/>
+                <TextBlock x:Name="startupError" Style="{StaticResource Detail}" Visibility="Collapsed"/>
+            </StackPanel>
+        </Border>
         <TextBlock Text="{x:Bind loc:Strings.DictationShortcut}" Style="{StaticResource BodyStrongTextBlockStyle}"/>
         <Border Style="{StaticResource SettingsCard}">
             <StackPanel Spacing="16">

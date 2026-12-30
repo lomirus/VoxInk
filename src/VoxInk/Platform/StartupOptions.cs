@@ -1,0 +1,41 @@
+using Microsoft.Win32;
+
+namespace VoxInk;
+
+internal sealed class StartupOptions(string folder)
+{
+    const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
+    static string Command => $"\"{Environment.ProcessPath}\"";
+    public bool AtLogin
+    {
+        get
+        {
+            using var key = Registry.CurrentUser.OpenSubKey(RunKey);
+            return string.Equals(key?.GetValue("VoxInk") as string, Command, StringComparison.OrdinalIgnoreCase);
+        }
+        set
+        {
+            using var key = Registry.CurrentUser.CreateSubKey(RunKey);
+            if (value) key.SetValue("VoxInk", Command);
+            else key.DeleteValue("VoxInk", false);
+        }
+    }
+
+    public bool InTray
+    {
+        get => File.Exists(Path.Combine(folder, "start-in-tray"));
+        set => SetFlag("start-in-tray", value);
+    }
+    public bool LoadModel
+    {
+        get => File.Exists(Path.Combine(folder, "auto-load-model"));
+        set => SetFlag("auto-load-model", value);
+    }
+    void SetFlag(string name, bool enabled)
+    {
+        Directory.CreateDirectory(folder);
+        var path = Path.Combine(folder, name);
+        if (enabled) File.WriteAllText(path, "1");
+        else File.Delete(path);
+    }
+}

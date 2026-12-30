@@ -6,6 +6,7 @@ namespace VoxInk;
 public sealed partial class SettingsView : UserControl
 {
     internal SettingsViewModel Vm { get; } = new();
+    internal StartupOptions Startup { get; } = new(Assets.Root);
     internal Button BackButton => backButton;
     internal event Action? BackRequested;
     internal event Action? ExitRequested;
@@ -17,6 +18,40 @@ public sealed partial class SettingsView : UserControl
         InitializeComponent();
         language.SelectedIndex = (int)DisplayLanguage.Choice;
         language.SelectionChanged += ChangeLanguage;
+        if (Environment.GetCommandLineArgs().Contains("--smoke")) return;
+        tray.IsChecked = Startup.InTray;
+        autoLoad.IsChecked = Startup.LoadModel;
+        try { login.IsChecked = Startup.AtLogin; }
+        catch (Exception ex)
+        {
+            login.IsEnabled = false;
+            ShowStartupError(ex);
+        }
+    }
+
+    void ShowStartupError(Exception ex)
+    {
+        startupError.Text = ex.Message;
+        startupError.Visibility = Visibility.Visible;
+    }
+
+    void ChangeStartup(object sender, RoutedEventArgs e)
+    {
+        if (Environment.GetCommandLineArgs().Contains("--smoke")) return;
+        var box = (CheckBox)sender;
+        bool enabled = box.IsChecked == true;
+        try
+        {
+            if (box == login) Startup.AtLogin = enabled;
+            else if (box == tray) Startup.InTray = enabled;
+            else Startup.LoadModel = enabled;
+            if (login.IsEnabled) startupError.Visibility = Visibility.Collapsed;
+        }
+        catch (Exception ex)
+        {
+            box.IsChecked = !enabled;
+            ShowStartupError(ex);
+        }
     }
 
     internal void SelectLanguage(LanguageChoice choice) => language.SelectedIndex = (int)choice;

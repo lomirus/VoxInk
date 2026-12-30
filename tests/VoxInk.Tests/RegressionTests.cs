@@ -9,6 +9,28 @@ namespace VoxInk;
 [TestClass]
 public sealed class RegressionTests
 {
+    [TestMethod]
+    public void StartupFlagsDefaultOffAndPersistIndependently()
+    {
+        var folder = Directory.CreateTempSubdirectory();
+        try
+        {
+            var options = new StartupOptions(folder.FullName);
+            Assert.IsFalse(options.InTray);
+            Assert.IsFalse(options.LoadModel);
+            options.InTray = true;
+            var reopened = new StartupOptions(folder.FullName);
+            Assert.IsTrue(reopened.InTray);
+            Assert.IsFalse(reopened.LoadModel);
+            reopened.LoadModel = true;
+            reopened.InTray = false;
+            Assert.IsTrue(options.LoadModel);
+            Assert.IsFalse(options.InTray);
+            options.LoadModel = false;
+            Assert.IsFalse(reopened.LoadModel);
+        }
+        finally { folder.Delete(true); }
+    }
 
     sealed class Reject(HttpStatusCode code) : HttpMessageHandler
     {
