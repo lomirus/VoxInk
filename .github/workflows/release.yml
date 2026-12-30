@@ -43,10 +43,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          zip="VoxInk-$GITHUB_REF_NAME-win-x64.zip"
+          zip="VoxInk-$GITHUB_REF_NAME-Portable-x64.zip"
           setup="VoxInk-$GITHUB_REF_NAME-Setup-x64.exe"
-          sha256sum --check "$zip.sha256" "$setup.sha256"
-          gh release create "$GITHUB_REF_NAME" "$zip" "$zip.sha256" "$setup" "$setup.sha256" \
+          test -s "$setup"
+          unzip -tq "$zip"
+          gh release create "$GITHUB_REF_NAME" "$zip" "$setup" \
             --repo "$GITHUB_REPOSITORY" --verify-tag --title "VoxInk $GITHUB_REF_NAME" \
             --notes "Run **$setup** to install VoxInk and fetch missing runtimes via WinGet, or extract **$zip** and run **VoxInk.exe** for the portable edition. Requires Windows 11 24H2 or later and a CUDA or Vulkan GPU. Models and GPU runtimes download separately." \
             --generate-notes

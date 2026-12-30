@@ -14,7 +14,7 @@ Local push-to-talk dictation for Windows 11 24H2 or later (x64), powered by Qwen
 Choose one download from GitHub Releases:
 
 - **Setup** (`VoxInk-vX.Y.Z-Setup-x64.exe`) installs for the current user. If .NET 10 (x64) or Windows App Runtime 2 (x64, 2.4 or later) is missing, Setup uses WinGet to download and install it. This may require internet access and administrator approval.
-- **Portable** (`VoxInk-vX.Y.Z-win-x64.zip`) includes both runtimes. Extract the whole archive and run `VoxInk.exe`. Use this version if WinGet is unavailable.
+- **Portable** (`VoxInk-vX.Y.Z-Portable-x64.zip`) includes both runtimes. Extract the whole archive and run `VoxInk.exe`. Use this version if WinGet is unavailable.
 
 ## Settings
 

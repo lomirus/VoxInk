@@ -37,7 +37,7 @@ foreach ($file in 'coreclr.dll','Microsoft.ui.xaml.dll') {
 }
 if (!(Test-Path "$lean/Microsoft.WindowsAppRuntime.Bootstrap.dll")) { throw 'Missing Windows App SDK bootstrapper' }
 
-$zip = "VoxInk-$Tag-win-x64.zip"
+$zip = "VoxInk-$Tag-Portable-x64.zip"
 $setup = "VoxInk-$Tag-Setup-x64.exe"
 tar.exe -a -cf "$release/$zip" --exclude=*.pdb -C $portable .
 
@@ -53,8 +53,7 @@ if ($process.ExitCode -ne 0) { throw "Inno Setup extraction failed: $($process.E
 & "$inno/ISCC.exe" /Q "/DAppVersion=$version" "/DPublishDir=$lean" "/O$release" packaging/VoxInk.iss
 
 foreach ($file in $zip, $setup) {
-    $hash = (Get-FileHash "$release/$file" -Algorithm SHA256).Hash.ToLowerInvariant()
-    "$hash  $file" | Set-Content "$release/$file.sha256" -Encoding ascii
+    if ((Get-Item "$release/$file").Length -eq 0) { throw "Empty release file: $file" }
 }
 Write-Host "Release files: $release"
 if ($env:GITHUB_OUTPUT) { "release=$release" >> $env:GITHUB_OUTPUT }
