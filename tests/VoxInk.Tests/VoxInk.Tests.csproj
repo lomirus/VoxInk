@@ -7,6 +7,7 @@
   </PropertyGroup>
   <ItemGroup>
     <EmbeddedResource Include="$(AppSource)\Services\Speech\NumericIdioms.txt" LogicalName="VoxInk.NumericIdioms.txt" />
+    <EmbeddedResource Include="$(AppSource)\Services\Speech\NumericPhrases.txt" LogicalName="VoxInk.NumericPhrases.txt" />
     <EmbeddedResource Include="$(AppSource)\Services\Speech\ProductRules.txt" LogicalName="VoxInk.ProductRules.txt" />
     <Compile Include="$(AppSource)\Models\**\*.cs;$(AppSource)\Services\**\*.cs;$(AppSource)\Platform\**\*.cs;$(AppSource)\ViewModels\**\*.cs" />
     <PackageReference Include="NAudio.Wasapi" Version="2.2.1" />

@@ -8,9 +8,16 @@ internal static partial class ChineseNumbers
 
     static Dictionary<string, string> LoadIdioms()
     {
-        using var reader = new StreamReader(typeof(ChineseNumbers).Assembly
-            .GetManifestResourceStream("VoxInk.NumericIdioms.txt")!);
         var words = new Dictionary<string, string>(StringComparer.Ordinal);
+        LoadExpressions(words, "VoxInk.NumericIdioms.txt");
+        LoadExpressions(words, "VoxInk.NumericPhrases.txt");
+        return words;
+    }
+
+    static void LoadExpressions(Dictionary<string, string> words, string resource)
+    {
+        using var reader = new StreamReader(typeof(ChineseNumbers).Assembly
+            .GetManifestResourceStream(resource)!);
         while (reader.ReadLine() is { } line)
         {
             if (line.StartsWith('#')) continue;
@@ -21,7 +28,6 @@ internal static partial class ChineseNumbers
                 words.TryAdd(word.Replace('两', '二').Replace('兩', '二'), word);
             }
         }
-        return words;
     }
 
     static bool IsHan(char c) => c is >= '\u4e00' and <= '\u9fff';

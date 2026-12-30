@@ -131,6 +131,8 @@ public sealed class RegressionTests
     [DataRow("负 3 点 14 加 2 点 50", "-3.14 + 2.50")]
     [DataRow("两千零三十元，一万一千人，十二亿三千四百五十六万七千八百九十", "2030 元，11000 人，1234567890")]
     [DataRow("星期三一起去四川，三点五分出发。", "星期三一起去四川，3:05 出发。")]
+    [DataRow("能不能统一一下？", "能不能统一一下？")]
+    [DataRow("請統一一下，编号一一。", "請統一一下，编号 11。")]
     [DataRow("三心二意，七上八下，四面八方。", "三心二意，七上八下，四面八方。")]
     [DataRow("第 3 方。1 本正经。2 话不说。8 仙過海。GPT6.3Astra。Samsung，Z Fold8。",
         "第三方。一本正经。二话不说。八仙過海。GPT-6.3 Astra。Samsung Z Fold 8。")]
@@ -153,10 +155,12 @@ public sealed class RegressionTests
     }
 
     [TestMethod]
-    public void NumericIdiomsRoundTrip()
+    [DataRow("VoxInk.NumericIdioms.txt")]
+    [DataRow("VoxInk.NumericPhrases.txt")]
+    public void NumericExpressionsRoundTrip(string resource)
     {
         using var reader = new StreamReader(typeof(ChineseNumbers).Assembly
-            .GetManifestResourceStream("VoxInk.NumericIdioms.txt")!);
+            .GetManifestResourceStream(resource)!);
         while (reader.ReadLine() is { } line)
         {
             if (line.StartsWith('#')) continue;
