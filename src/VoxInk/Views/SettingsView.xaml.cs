@@ -80,6 +80,12 @@ public sealed partial class SettingsView : UserControl
         LanguageChanged?.Invoke();
     }
 
+    private async void OpenAbout(object sender, RoutedEventArgs e)
+    {
+        var dialog = new AboutDialog { XamlRoot = XamlRoot, RequestedTheme = ActualTheme };
+        await dialog.ShowAsync();
+    }
+
     private void Back(object sender, RoutedEventArgs e) => BackRequested?.Invoke();
     private void ExitApp(object sender, RoutedEventArgs e) => ExitRequested?.Invoke();
     private void ArrangeKeys(object sender, SizeChangedEventArgs e) =>

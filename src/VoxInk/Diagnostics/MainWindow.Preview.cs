@@ -41,6 +41,30 @@ public sealed partial class MainWindow
     }
     void RunPreview()
     {
+        if (Environment.GetCommandLineArgs().Contains("--about-test"))
+        {
+            DispatcherQueue.TryEnqueue(async () =>
+            {
+                try
+                {
+                    await Task.Delay(300);
+                    Navigate(true);
+                    var dialog = new AboutDialog { XamlRoot = Content.XamlRoot, RequestedTheme = root.ActualTheme };
+                    var operation = dialog.ShowAsync();
+                    await Task.Delay(650);
+                    await CapturePreview((UIElement)dialog.Content, 0, $"about-{DisplayLanguage.Tag}.png");
+                    dialog.Hide();
+                    await operation;
+                }
+                catch (Exception ex)
+                {
+                    File.WriteAllText(Path.Combine(AppContext.BaseDirectory, "about-error.txt"), ex.ToString());
+                    Environment.ExitCode = 2;
+                }
+                Quit();
+            });
+            return;
+        }
         if (Environment.GetCommandLineArgs().Contains("--history-test"))
         {
             DispatcherQueue.TryEnqueue(async () =>

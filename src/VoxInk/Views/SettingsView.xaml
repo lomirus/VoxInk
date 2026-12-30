@@ -3,9 +3,15 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="using:VoxInk">
     <StackPanel Spacing="16">
-        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
             <TextBlock Text="{x:Bind loc:Strings.Settings}" Style="{StaticResource TitleTextBlockStyle}" VerticalAlignment="Center"/>
-            <Button x:Name="backButton" Grid.Column="1" Style="{StaticResource NavigationButton}" AutomationProperties.Name="{x:Bind loc:Strings.Back}" Click="Back">
+            <Button Grid.Column="1" Style="{StaticResource NavigationButton}" AutomationProperties.Name="{x:Bind loc:Strings.About}" Click="OpenAbout">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <FontIcon Glyph="&#xE946;" FontSize="16"/>
+                    <TextBlock Text="{x:Bind loc:Strings.About}" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+            <Button x:Name="backButton" Grid.Column="2" Style="{StaticResource NavigationButton}" AutomationProperties.Name="{x:Bind loc:Strings.Back}" Click="Back">
                 <StackPanel Orientation="Horizontal" Spacing="8">
                     <FontIcon Glyph="&#xE72B;" FontSize="16"/>
                     <TextBlock Text="{x:Bind loc:Strings.Back}" VerticalAlignment="Center"/>

@@ -170,4 +170,10 @@ Runtime from gh-proxy.com (third party)</value></data>
   <data name="AfterProcessing" xml:space="preserve"><value>Processed</value></data>
   <data name="CopyRaw" xml:space="preserve"><value>Copy original text</value></data>
   <data name="CopyProcessed" xml:space="preserve"><value>Copy processed text</value></data>
+  <data name="About" xml:space="preserve"><value>About</value></data>
+  <data name="AppVersion" xml:space="preserve"><value>Version {0}</value></data>
+  <data name="AboutDescription" xml:space="preserve"><value>Hold a key to dictate. VoxInk transcribes your speech locally on this device.</value></data>
+  <data name="ProjectWebsite" xml:space="preserve"><value>Project website</value></data>
+  <data name="ReleaseNotes" xml:space="preserve"><value>Release notes</value></data>
+  <data name="Close" xml:space="preserve"><value>Close</value></data>
 </root>

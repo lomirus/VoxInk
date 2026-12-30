@@ -170,4 +170,10 @@
   <data name="AfterProcessing" xml:space="preserve"><value>处理后</value></data>
   <data name="CopyRaw" xml:space="preserve"><value>复制处理前的文本</value></data>
   <data name="CopyProcessed" xml:space="preserve"><value>复制处理后的文本</value></data>
+  <data name="About" xml:space="preserve"><value>关于</value></data>
+  <data name="AppVersion" xml:space="preserve"><value>版本 {0}</value></data>
+  <data name="AboutDescription" xml:space="preserve"><value>按住快捷键说话，VoxInk 会在本机将语音转为文字。</value></data>
+  <data name="ProjectWebsite" xml:space="preserve"><value>项目官网</value></data>
+  <data name="ReleaseNotes" xml:space="preserve"><value>更新日志</value></data>
+  <data name="Close" xml:space="preserve"><value>关闭</value></data>
 </root>

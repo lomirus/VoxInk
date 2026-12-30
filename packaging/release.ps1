@@ -28,7 +28,7 @@ foreach ($out in $portable, $lean) {
     Copy-Item LICENSE $out
     $exe = Get-Item "$out/VoxInk.exe"
     if ($exe.VersionInfo.ProductVersion.Split('+')[0] -ne $version) { throw 'Incorrect product version' }
-    foreach ($file in 'VoxInk.dll','VoxInk.pri','VoxInk.ico','VoxInk.runtimeconfig.json','App.xbf','Views/MainWindow.xbf','Views/SettingsView.xbf','zh-Hans/VoxInk.resources.dll') {
+    foreach ($file in 'VoxInk.dll','VoxInk.pri','VoxInk.ico','VoxInk.runtimeconfig.json','App.xbf','Views/MainWindow.xbf','Views/SettingsView.xbf','Controls/AboutDialog.xbf','zh-Hans/VoxInk.resources.dll') {
         if (!(Test-Path "$out/$file")) { throw "Missing $out/$file" }
     }
 }

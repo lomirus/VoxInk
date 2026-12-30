@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <VersionPrefix>0.1.0</VersionPrefix>
+    <VersionPrefix>0.0.0</VersionPrefix>
     <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <PlatformTarget>x64</PlatformTarget>
@@ -25,6 +25,20 @@
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.4654"/>
     <PackageReference Include="NAudio.Wasapi" Version="2.2.1"/>
   </ItemGroup>
+  <!-- Release builds supply Version explicitly. Source archives without Git keep 0.0.0. -->
+  <Target Name="ResolveGitVersion" BeforeTargets="PrepareForBuild;GetAssemblyVersion;GetPackageVersion"
+          Condition="'$(Version)' == '0.0.0' and Exists('$(MSBuildProjectDirectory)/../../.git')">
+    <Exec Command="git tag --merged HEAD --sort=-version:refname --list &quot;v[0-9]*.[0-9]*.[0-9]*&quot;"
+          ConsoleToMSBuild="true" StandardOutputImportance="Low" IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true">
+      <Output TaskParameter="ConsoleOutput" ItemName="_GitTags" />
+    </Exec>
+    <PropertyGroup>
+      <_TagList>;@(_GitTags);</_TagList>
+      <_GitVersion>$([System.Text.RegularExpressions.Regex]::Match('$(_TagList)', '(?&lt;=;v)[0-9]+\.[0-9]+\.[0-9]+(?=;)'))</_GitVersion>
+      <VersionPrefix Condition="'$(_GitVersion)' != ''">$(_GitVersion)</VersionPrefix>
+      <Version>$(VersionPrefix)</Version>
+    </PropertyGroup>
+  </Target>
   <Target Name="PublishWinUIResources" AfterTargets="Publish">
     <Copy SourceFiles="$(TargetDir)$(AssemblyName).pri" DestinationFolder="$(PublishDir)" />
     <ItemGroup>
