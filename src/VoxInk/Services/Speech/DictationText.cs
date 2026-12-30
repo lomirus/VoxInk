@@ -50,6 +50,7 @@ internal static class DictationText
     {
         s = Regex.Replace(s, "[０-９]", m => ((char)(m.Value[0] - '０' + '0')).ToString());
         s = Regex.Replace(s, @"(?<=\d)．(?=\d)", ".");
+        s = Regex.Replace(s, @"(?<=[0-9])[ \u3000]*兆[ \u3000]*B(?![A-Za-z0-9_])", " MB");
         s = Regex.Replace(s, @"(?<=\d)[ \u3000]*[％%°‰]", m => m.Value[^1] == '％' ? "%" : m.Value[^1].ToString());
         s = Regex.Replace(s, @"(?<![A-Za-z0-9_])([0-9]+(?:\.[0-9]+)?) *(" + Units + @")(?![A-Za-z0-9_])", "$1 $2");
         if (Regex.IsMatch(s, Han))
