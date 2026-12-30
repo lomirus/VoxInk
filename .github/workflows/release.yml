@@ -1,0 +1,73 @@
+name: Release VoxInk
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build, test and package
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $tag = $env:GITHUB_REF_NAME
+          if ($tag -cnotmatch '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$') {
+            throw 'Expected a tag like v0.1.0'
+          }
+          $version = $tag.Substring(1)
+          dotnet build VoxInk.slnx -c Release "-p:Version=$version"
+          dotnet run --project tests/VoxInk.Tests -c Release --no-build
+          $out = Join-Path $env:RUNNER_TEMP 'publish'
+          dotnet publish src/VoxInk -c Release --no-build "-p:Version=$version" -o $out
+          Copy-Item LICENSE $out
+          $exe = Get-Item "$out/VoxInk.exe"
+          if ($exe.VersionInfo.ProductVersion.Split('+')[0] -ne $version) { throw 'Incorrect product version' }
+          foreach ($file in 'VoxInk.dll','VoxInk.pri','App.xbf','Views/MainWindow.xbf','Views/SettingsView.xbf','zh-Hans/VoxInk.resources.dll','coreclr.dll') {
+            if (!(Test-Path "$out/$file")) { throw "Missing $file" }
+          }
+          New-Item -ItemType Directory -Path release | Out-Null
+          Set-Location release
+          $zip = "VoxInk-$tag-win-x64.zip"
+          tar.exe -a -cf $zip --exclude=*.pdb -C $out .
+          $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  $zip" | Set-Content "$zip.sha256" -Encoding ascii
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64
+          path: release/*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: windows-x64
+      - name: Verify and publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          zip="VoxInk-$GITHUB_REF_NAME-win-x64.zip"
+          sha256sum --check "$zip.sha256"
+          gh release create "$GITHUB_REF_NAME" "$zip" "$zip.sha256" \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --title "VoxInk $GITHUB_REF_NAME" \
+            --notes "Extract **$zip** and run **VoxInk.exe**. Requires Windows 11 24H2 or later and a CUDA or Vulkan GPU. Models and GPU runtimes download separately." \
+            --generate-notes
