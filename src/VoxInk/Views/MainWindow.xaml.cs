@@ -36,7 +36,7 @@ public sealed partial class MainWindow : Window
     internal void Start(bool smoke)
     {
         handle = WindowNative.GetWindowHandle(this);
-        desktop = new Desktop(handle, () => Open(false), () => Open(true), () => DispatcherQueue.TryEnqueue(Quit), () => DispatcherQueue.TryEnqueue(Record), TryGoBack);
+        desktop = new Desktop(handle, () => Open(false), () => Open(true), () => DispatcherQueue.TryEnqueue(Quit), press => DispatcherQueue.TryEnqueue(() => Record(press)), TryGoBack);
         AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "VoxInk.ico"));
         AppWindow.Closing += (_, e) =>
         {

@@ -52,17 +52,17 @@ sealed class Desktop : IDisposable
     [DllImport("user32")] static extern nint CallNextHookEx(nint hook, int code, nint message, nint data);
     [DllImport("kernel32")] static extern nint GetModuleHandleW(nint name);
     readonly KeyProc keyProc;
-    readonly Action record;
-    readonly CapsPress caps = new();
+    readonly Action<CapsPress?> record;
+    CapsPress? currentCaps;
     nint capsHook;
     public Shortcut Binding { get; private set; } = Shortcut.Load();
-    public bool Held => Binding.Caps ? caps.Down : GetAsyncKeyState(Binding.Key) < 0;
+    public bool Held => !Binding.Caps && GetAsyncKeyState(Binding.Key) < 0;
     readonly Subclass hook;
     readonly uint taskbar = RegisterWindowMessageW("TaskbarCreated");
     IconData icon;
     public bool Tray { get; private set; }
     public bool Registered { get; private set; }
-    public Desktop(nint h, Action show, Action settings, Action quit, Action record, Func<bool> goBack)
+    public Desktop(nint h, Action show, Action settings, Action quit, Action<CapsPress?> record, Func<bool> goBack)
     {
         this.record = record;
         keyProc = CapsKey;
@@ -94,7 +94,7 @@ sealed class Desktop : IDisposable
             const int APPCOMMAND_BROWSER_BACKWARD = 1;
             if (msg == WM_APPCOMMAND && ((l >> 16) & 0xFFF) == APPCOMMAND_BROWSER_BACKWARD && goBack())
                 return 1;
-            if (msg == 0x312 && w == 1) { record(); return 0; }
+            if (msg == 0x312 && w == 1) { record(null); return 0; }
             if (msg == taskbar) Tray = Shell_NotifyIconW(0, ref icon);
             return DefSubclassProc(hwnd, msg, w, l);
         };
@@ -120,25 +120,25 @@ sealed class Desktop : IDisposable
         finally { DestroyMenu(menu); }
     }
 
-    // Only handle physical CapsLock transitions. Pass through injected taps and all other keys.
+    // The callback only queues work. Injected taps pass straight through the hook.
     nint CapsKey(int code, nint message, nint data)
     {
         if (code < 0 || Marshal.ReadInt32(data) != 20 || (Marshal.ReadInt32(data, 8) & 16) != 0)
             return CallNextHookEx(0, code, message, data);
         if (message == 0x100 || message == 0x104)
         {
-            if (caps.Press(Environment.TickCount64)) _ = WaitForHold(caps.Sequence);
+            if (currentCaps == null)
+            {
+                currentCaps = new CapsPress(Marshal.ReadInt32(data, 12));
+                record(currentCaps);
+            }
             return 1;
         }
-        if (!caps.Down) return CallNextHookEx(0, code, message, data);
-        if (caps.Release(Environment.TickCount64))
+        if (currentCaps is not { } press) return CallNextHookEx(0, code, message, data);
+        currentCaps = null;
+        if (press.ReleaseAsTap(Marshal.ReadInt32(data, 12)))
             SendInput(2, [new() { type = 1, key = 20 }, new() { type = 1, key = 20, flags = 2 }], 40);
         return 1;
-    }
-    async Task WaitForHold(int sequence)
-    {
-        await Task.Delay(CapsPress.Delay);
-        if (Registered && caps.Down && caps.Sequence == sequence) record();
     }
     public void Enable(bool active)
     {
@@ -154,7 +154,13 @@ sealed class Desktop : IDisposable
         }
         else
         {
-            if (capsHook != 0) { UnhookWindowsHookEx(capsHook); capsHook = 0; caps.Reset(); }
+            if (capsHook != 0)
+            {
+                UnhookWindowsHookEx(capsHook);
+                capsHook = 0;
+                currentCaps?.Cancel();
+                currentCaps = null;
+            }
             else UnregisterHotKey(icon.hwnd, 1);
             Registered = false;
         }

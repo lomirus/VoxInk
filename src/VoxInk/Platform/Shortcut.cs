@@ -37,21 +37,32 @@ sealed record Shortcut(uint Modifiers, int Key)
     }
 }
 
-sealed class CapsPress
+sealed class CapsPress(int started)
 {
-    public const int Delay = 300;
-    long since;
-    public bool Down { get; private set; }
-    public int Sequence { get; private set; }
-    public bool Press(long now)
+    const int HoldMs = 300;
+    readonly Task hold = Task.Delay(HoldMs);
+    readonly TaskCompletionSource released = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    public bool Down => !released.Task.IsCompleted;
+    public bool Dictating { get; private set; }
+
+    public async Task WaitForDecision()
     {
-        if (Down) return false;
-        Down = true; since = now; Sequence++; return true;
+        await Task.WhenAny(hold, released.Task);
+        if (Down) Dictating = true;
     }
-    public bool Release(long now)
+
+    public bool ReleaseAsTap(int now)
     {
-        bool tap = Down && now - since < Delay;
-        Reset(); return tap;
+        if (!Down) return false;
+        // Physical event timestamps take precedence if key-up was queued behind the timer.
+        Dictating = unchecked(now - started) >= HoldMs;
+        released.SetResult();
+        return !Dictating;
     }
-    public void Reset() { Down = false; Sequence++; }
+
+    public void Cancel()
+    {
+        Dictating = false;
+        released.TrySetResult();
+    }
 }

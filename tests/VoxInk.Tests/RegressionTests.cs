@@ -267,11 +267,39 @@ public sealed class RegressionTests
         }
     }
     [TestMethod]
+    public async Task CapsTapAndHold()
+    {
+        var tap = new CapsPress(100);
+        Assert.IsTrue(tap.ReleaseAsTap(399));
+        Assert.IsFalse(tap.ReleaseAsTap(400));
+        await tap.WaitForDecision();
+        Assert.IsFalse(tap.Dictating);
+
+        var hold = new CapsPress(400);
+        var delayedTap = new CapsPress(500);
+        await Task.WhenAll(hold.WaitForDecision(), delayedTap.WaitForDecision());
+        Assert.IsTrue(hold.Dictating);
+        Assert.IsTrue(delayedTap.ReleaseAsTap(790));
+        Assert.IsFalse(delayedTap.Dictating);
+        Assert.IsFalse(hold.ReleaseAsTap(750));
+        Assert.IsFalse(hold.Down);
+        Assert.IsTrue(hold.Dictating);
+
+        var releasedBeforeTimer = new CapsPress(800);
+        Assert.IsFalse(releasedBeforeTimer.ReleaseAsTap(1100));
+        await releasedBeforeTimer.WaitForDecision();
+        Assert.IsTrue(releasedBeforeTimer.Dictating);
+
+        var canceled = new CapsPress(1200);
+        canceled.Cancel();
+        Assert.IsFalse(canceled.ReleaseAsTap(1300));
+        await canceled.WaitForDecision();
+        Assert.IsFalse(canceled.Dictating);
+    }
+
+    [TestMethod]
     public void ShortcutAndAudio()
     {
-        var press = new CapsPress();
-        if (!press.Press(100) || press.Press(125) || !press.Release(399) || press.Down ||
-           !press.Press(400) || press.Release(700) || press.Down) throw new Exception("Caps tap/hold");
         if (Shortcut.Parse("2,119").Label != "Ctrl + F8" || Shortcut.Parse("0,65") != Shortcut.Default ||
            Shortcut.Parse("0,20").Label != "CapsLock") throw new Exception("shortcut");
         if (Speech.Parse("language Chinese<asr_text>声墨") != "声墨") throw new Exception("parse");

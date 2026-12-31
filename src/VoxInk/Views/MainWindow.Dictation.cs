@@ -12,23 +12,34 @@ public sealed partial class MainWindow
         desktop.Tip(transcribing ? Strings.TrayTranscribing : Strings.TrayListening);
     }
 
-    async void Record()
+    async void Record(CapsPress? press)
     {
-        if (busy || exiting || !desktop.Registered || !desktop.Held) return;
-        busy = true; manage.IsEnabled = start.IsEnabled = false;
+        bool Held() => press?.Down ?? desktop.Held;
+        if (busy || exiting || !desktop.Registered || !Held()) return;
+        bool active = false;
         var target = Desktop.GetForegroundWindow();
         try
         {
-            if (!speech.Running) { Reset(); throw new IOException(Strings.RecognitionStopped); }
+            // Buffer the opening syllables, but never transcribe a tap or change its UI.
             using var recorder = new Recorder();
-            recorder.Start(); transcribing = false; UpdateDictationHint();
+            recorder.Start();
             long began = Environment.TickCount64;
-            while (desktop.Held)
+            if (press != null)
+            {
+                await press.WaitForDecision();
+                if (!press.Dictating || busy || exiting || !desktop.Registered) return;
+            }
+            active = busy = true;
+            manage.IsEnabled = start.IsEnabled = false;
+            if (!speech.Running) { Reset(); throw new IOException(Strings.RecognitionStopped); }
+            transcribing = false; UpdateDictationHint();
+            while (Held())
             {
                 if (Desktop.GetAsyncKeyState(27) < 0) { Vm.Status = Strings.Canceled; return; }
                 if (Environment.TickCount64 - began > 60000) throw new IOException(Strings.RecordingLimit);
                 await Task.Delay(25, lifetime.Token);
             }
+            if (press is { Dictating: false }) return;
             transcribing = true; UpdateDictationHint();
             var text = await speech.Recognize(await recorder.Finish(), lifetime.Token);
             if (text.Length == 0) { Vm.Status = Strings.NoSpeech; return; }
@@ -40,11 +51,18 @@ public sealed partial class MainWindow
             bool sent = target != handle && Desktop.Insert(target, Vm.Result);
             Vm.Status = sent ? Strings.Sent : Strings.CopyManually;
         }
-        catch (Exception ex) { if (!exiting) Vm.Status = ex.Message; }
+        catch (Exception ex)
+        {
+            if (press != null && !active) await press.WaitForDecision();
+            if (!exiting && (active || press == null || press.Dictating)) Vm.Status = ex.Message;
+        }
         finally
         {
-            if (!exiting) { desktop.Tip("VoxInk"); manage.IsEnabled = start.IsEnabled = true; if (desktop.Registered) Hint(); }
-            busy = false;
+            if (active)
+            {
+                busy = false;
+                if (!exiting) { desktop.Tip("VoxInk"); manage.IsEnabled = start.IsEnabled = true; if (desktop.Registered) Hint(); }
+            }
         }
     }
 }

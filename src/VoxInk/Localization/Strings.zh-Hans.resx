@@ -13,7 +13,7 @@
   <data name="Canceled" xml:space="preserve"><value>已取消</value></data>
   <data name="CancelLoading" xml:space="preserve"><value>取消加载</value></data>
   <data name="CancelTitle" xml:space="preserve"><value>取消下载？</value></data>
-  <data name="CapsHint" xml:space="preserve"><value>长按 0.3 秒开始听写，短按切换大小写。</value></data>
+  <data name="CapsHint" xml:space="preserve"><value>点按切换大小写，长按听写，松开结束。按下即可说话。</value></data>
   <data name="ChangeFolder" xml:space="preserve"><value>更改下载位置</value></data>
   <data name="ChecksumFailed" xml:space="preserve"><value>校验失败，请重新下载。</value></data>
   <data name="ChooseSource" xml:space="preserve"><value>请选择下载源</value></data>
