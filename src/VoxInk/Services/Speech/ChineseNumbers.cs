@@ -159,6 +159,16 @@ internal static partial class ChineseNumbers
             digit = 0;
             previous = unit;
         }
+        // A final digit directly after a unit implies the next lower place (两千五 vs 两千零五).
+        if (digit != 0 && text.Length >= 2)
+            digit *= text[^2] switch
+            {
+                '百' => 10,
+                '千' => 100,
+                '万' => 1_000,
+                '亿' => 10_000_000,
+                _ => 1
+            };
         value += group + digit;
         return true;
     }
